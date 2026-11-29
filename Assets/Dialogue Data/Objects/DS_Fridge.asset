@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac47604e0c605234481ffad835f9c468, type: 3}
-  m_Name: DS_BathroomFirstOpen
+  m_Name: DS_Fridge
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   dialogueType: 1
   lines:
   - speakerName: 
-    dialogueText: finally... I can pee.
+    dialogueText: i can not eat anything until my medicine wears off.
     revealMode: 0
-    charactersPerSecond: 35
+    charactersPerSecond: 32
     wordsPerSecond: 8
     duration: 3
     pauseAfter: 0
     voiceClip: {fileID: 0}
   freezePlayer: 0
   advanceWithInput: 0
-  cancelWhenOutOfRange: 0
+  cancelWhenOutOfRange: 1
   cancelDistance: 2.5
-  priority: 0
+  priority: 10

@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac47604e0c605234481ffad835f9c468, type: 3}
-  m_Name: DS_MomBedroom
+  m_Name: DS_OldTV
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   dialogueType: 1
   lines:
   - speakerName: 
-    dialogueText: mom is sleeping. i must be quiet.
+    dialogueText: i can not watch tv right now. mom would kill me.
     revealMode: 0
-    charactersPerSecond: 35
+    charactersPerSecond: 32
     wordsPerSecond: 8
     duration: 3
     pauseAfter: 0

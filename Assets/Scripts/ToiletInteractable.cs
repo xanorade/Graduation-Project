@@ -8,18 +8,15 @@ public class ToiletInteractable : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerInteractor playerInteractor;
+    [SerializeField] private DialogueManager dialogueManager;
     [SerializeField] private CanvasGroup blackoutCanvasGroup;
+
+    [Header("Dialogue")]
+    [SerializeField] private DialogueSequence afterUseSequence;
 
     [Header("Toilet Settings")]
     [SerializeField] private float fadeDuration = 0.5f;
     [SerializeField] private float blackoutDuration = 5f;
-
-    [Header("Inner Monologue")]
-    [SerializeField, TextArea(2, 4)]
-    private string afterUseThought =
-        "I should get back to my room without making a sound.";
-
-    [SerializeField] private float thoughtDuration = 4f;
 
     [Header("Events")]
     [SerializeField] private UnityEvent onToiletUsed;
@@ -56,7 +53,9 @@ public class ToiletInteractable : MonoBehaviour
 
         if (playerController == null ||
             playerInteractor == null ||
-            blackoutCanvasGroup == null)
+            blackoutCanvasGroup == null ||
+            dialogueManager == null ||
+            afterUseSequence == null)
         {
             Debug.LogError(
                 "ToiletInteractable references are missing!",
@@ -72,46 +71,46 @@ public class ToiletInteractable : MonoBehaviour
     {
         isUsing = true;
 
-        // Oyuncunun hareketini kaydet ve kapat.
+        // Save and disable player movement.
         previousControllerState = playerController.enabled;
         playerController.enabled = false;
 
-        // Diğer etkileşimleri geçici olarak engelle.
+        // Lock other interactions.
         playerInteractor.SetInteractionLocked(true);
 
-        // Siyah ekranı aç.
+        // Start blackout.
         blackoutCanvasGroup.gameObject.SetActive(true);
         blackoutCanvasGroup.blocksRaycasts = true;
 
         yield return FadeScreen(0f, 1f);
 
-        // Tuvaleti kullanma süresi.
-        yield return new WaitForSecondsRealtime(
-            blackoutDuration
-        );
+        // Toilet usage duration.
+        yield return new WaitForSecondsRealtime(blackoutDuration);
 
         hasBeenUsed = true;
 
-        // İleride hikâye sistemine bağlayacağız.
         onToiletUsed?.Invoke();
 
-        // Ekranı tekrar aç.
+        // Restore screen.
         yield return FadeScreen(1f, 0f);
 
         blackoutCanvasGroup.blocksRaycasts = false;
 
-        // Oyuncu kontrolünü geri ver.
+        // Restore player movement.
         playerController.enabled = previousControllerState;
 
         playerInteractor.SetInteractionLocked(false);
 
-        // Karakterin iç sesi.
-        playerInteractor.ShowInnerMonologue(
-            afterUseThought,
-            thoughtDuration
+        isUsing = false;
+
+        // Start dialogue through DialogueManager.
+        bool dialogueStarted = dialogueManager.PlayDialogue(
+            afterUseSequence
         );
 
-        isUsing = false;
+        Debug.Log(
+            "After Toilet Dialogue Started: " + dialogueStarted
+        );
     }
 
     private IEnumerator FadeScreen(float startAlpha, float endAlpha)

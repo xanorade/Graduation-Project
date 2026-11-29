@@ -6,19 +6,16 @@ public class BathroomExitTrigger : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private ToiletInteractable toiletInteractable;
-    [SerializeField] private PlayerInteractor playerInteractor;
-    [SerializeField] private GameObject bossObject;
-
-    [Header("Inner Monologue")]
-    [SerializeField, TextArea(2, 4)]
-    private string exitThought =
-        "Something is wrong... I should go back to my bed.";
-
-    [SerializeField] private float thoughtDuration = 4f;
-    [SerializeField] private float bossActivationDelay = 0.25f;
+    [SerializeField] private DialogueManager dialogueManager;
+    [SerializeField] private DialogueSequence bathroomExitSequence;
 
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerUI playerUI;
+
+    [SerializeField] private GameObject bossObject;
+
+    [Header("Boss Settings")]
+    [SerializeField] private float bossActivationDelay = 0.25f;
 
     [Header("Debug")]
     [SerializeField] private bool hasTriggered;
@@ -38,36 +35,58 @@ public class BathroomExitTrigger : MonoBehaviour
         if (player == null)
             return;
 
-        if (playerInteractor == null)
+        // Player references
+        if (playerController == null)
         {
-            playerInteractor =
-                player.GetComponent<PlayerInteractor>();
+            playerController = player;
         }
 
-        if (playerInteractor == null)
+        if (playerUI == null)
+        {
+            playerUI = player.GetComponent<PlayerUI>();
+        }
+
+        // Validate references
+        if (dialogueManager == null)
+        {
+            Debug.LogError("DialogueManager atanmamis!", this);
+            return;
+        }
+
+        if (bathroomExitSequence == null)
         {
             Debug.LogError(
-                "PlayerInteractor bulunamadi!",
+                "BathroomExitSequence atanmamis!",
                 this
             );
             return;
         }
 
-        hasTriggered = true;
-
-        playerInteractor.ShowInnerMonologue(
-            exitThought,
-            thoughtDuration
+        // Start dialogue
+        bool dialogueStarted = dialogueManager.PlayDialogue(
+            bathroomExitSequence,
+            null,
+            OnDialogueComplete
         );
 
+        Debug.Log(
+            "Bathroom Exit Dialogue Started: " + dialogueStarted
+        );
+
+        if (!dialogueStarted)
+            return;
+
+        hasTriggered = true;
+    }
+
+    private void OnDialogueComplete()
+    {
         StartCoroutine(ActivateBossSequence());
     }
 
     private IEnumerator ActivateBossSequence()
     {
-        yield return new WaitForSeconds(
-            thoughtDuration + bossActivationDelay
-        );
+        yield return new WaitForSeconds(bossActivationDelay);
 
         if (playerController != null)
         {
@@ -87,7 +106,7 @@ public class BathroomExitTrigger : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Boss Object null", this);
+            Debug.LogError("Boss Object null!", this);
         }
     }
 }

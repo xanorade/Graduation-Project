@@ -1308,7 +1308,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 9105216539569507, guid: 29290a869be32b748bf19ae9dd2498b2, type: 3}
       propertyPath: m_Name
-      value: wearingDoor
+      value: WearingDoor
       objectReference: {fileID: 0}
     - target: {fileID: 9105216539569507, guid: 29290a869be32b748bf19ae9dd2498b2, type: 3}
       propertyPath: m_Layer
@@ -1366,6 +1366,10 @@ PrefabInstance:
       propertyPath: roomMessage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4809376133843282680, guid: 29290a869be32b748bf19ae9dd2498b2, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 353371527}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1646,8 +1650,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectableObject
   interactionPrompt: E - Inspect
-  dialogueManager: {fileID: 0}
-  inspectionSequence: {fileID: 0}
+  dialogueManager: {fileID: 353371527}
+  inspectionSequence: {fileID: 11400000, guid: 09f0529ca1ad75640a7914bd6d82aff1, type: 2}
 --- !u!1 &499753740
 GameObject:
   m_ObjectHideFlags: 0
@@ -1724,7 +1728,7 @@ GameObject:
   - component: {fileID: 516300920}
   - component: {fileID: 516300919}
   m_Layer: 0
-  m_Name: wardrobeHideSpot
+  m_Name: WardrobeHideSpot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2251,11 +2255,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToiletInteractable
   playerController: {fileID: 912521938}
   playerInteractor: {fileID: 912521942}
+  dialogueManager: {fileID: 353371527}
   blackoutCanvasGroup: {fileID: 837976817}
+  afterUseSequence: {fileID: 11400000, guid: faa7e68ac5cf151459464d37419da347, type: 2}
   fadeDuration: 0.5
   blackoutDuration: 3
-  afterUseThought: I should get back to my room without making a sound.
-  thoughtDuration: 3
   onToiletUsed:
     m_PersistentCalls:
       m_Calls: []
@@ -2773,6 +2777,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2131245554}
     m_Modifications:
+    - target: {fileID: 7466646689520089517, guid: 0af234c9c9bcd9c47849a707aab07c29, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 353371527}
     - target: {fileID: 8200206180520422857, guid: 0af234c9c9bcd9c47849a707aab07c29, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.55
@@ -3220,8 +3228,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectableObject
   interactionPrompt: E - Inspect
-  dialogueManager: {fileID: 0}
-  inspectionSequence: {fileID: 0}
+  dialogueManager: {fileID: 353371527}
+  inspectionSequence: {fileID: 11400000, guid: c1b763fa47689af47bbd617a878b903a, type: 2}
 --- !u!1 &912521934
 GameObject:
   m_ObjectHideFlags: 0
@@ -3786,13 +3794,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BathroomExitTrigger
   toiletInteractable: {fileID: 578297287}
-  playerInteractor: {fileID: 912521942}
-  bossObject: {fileID: 2145366556}
-  exitThought: did i just woke up my mom!?
-  thoughtDuration: 4
-  bossActivationDelay: 0.25
+  dialogueManager: {fileID: 353371527}
+  bathroomExitSequence: {fileID: 11400000, guid: 3696e3f20a82be74d95add78ed280ebe, type: 2}
   playerController: {fileID: 912521938}
   playerUI: {fileID: 912521941}
+  bossObject: {fileID: 2145366556}
+  bossActivationDelay: 0.25
   hasTriggered: 0
 --- !u!54 &1110003357
 Rigidbody:
@@ -4584,6 +4591,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2131245554}
     m_Modifications:
+    - target: {fileID: 301481062284905068, guid: 191e00e778755c842a0570699f001f0a, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 353371527}
+    - target: {fileID: 301481062284905068, guid: 191e00e778755c842a0570699f001f0a, type: 3}
+      propertyPath: inspectionSequence
+      value: 
+      objectReference: {fileID: 11400000, guid: 19daf761089ea7944842bb0ebfefa82f, type: 2}
     - target: {fileID: 2492604140695242190, guid: 191e00e778755c842a0570699f001f0a, type: 3}
       propertyPath: m_Name
       value: GarageDoor
@@ -6757,8 +6772,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InspectableObject
   interactionPrompt: E - Inspect
-  dialogueManager: {fileID: 0}
-  inspectionSequence: {fileID: 0}
+  dialogueManager: {fileID: 353371527}
+  inspectionSequence: {fileID: 11400000, guid: 173b2242e49f8a04baa7989f57253b70, type: 2}
 --- !u!1 &1928770881
 GameObject:
   m_ObjectHideFlags: 0
@@ -10448,6 +10463,14 @@ PrefabInstance:
       propertyPath: roomMessage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 9107842693018967854, guid: bd2e095304af58c4aae255944e17b947, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 353371527}
+    - target: {fileID: 9107842693018967854, guid: bd2e095304af58c4aae255944e17b947, type: 3}
+      propertyPath: firstOpenSequence
+      value: 
+      objectReference: {fileID: 11400000, guid: f5ef653b30179a3419c644138552fb86, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10628,6 +10651,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 8369894789398569579, guid: ef48c380fa4857a46be97daa271c4516, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 353371527}
+    - target: {fileID: 8369894789398569579, guid: ef48c380fa4857a46be97daa271c4516, type: 3}
+      propertyPath: inspectionSequence
+      value: 
+      objectReference: {fileID: 11400000, guid: aa2d7ce36d00a98438e0f8380a62659f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
