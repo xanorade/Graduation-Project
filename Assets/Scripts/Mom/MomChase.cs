@@ -15,6 +15,11 @@ public class MomChase : MonoBehaviour
     [SerializeField] private float minAnimMultiplier = 0.35f;
     [SerializeField] private float stopVelocityThreshold = 0.1f;
 
+    [Header("Door Interaction")]
+    [SerializeField] private float doorCheckDistance = 1.6f;
+    [SerializeField] private float doorCheckRadius = 0.9f;
+    [SerializeField] private float doorCheckInterval = 0.15f;
+
     [Header("Vision")]
     [SerializeField] private float visionDistance = 20f;
     [SerializeField] private LayerMask obstructionMask;
@@ -51,6 +56,7 @@ public class MomChase : MonoBehaviour
     public bool IsPlayerVisible => canSeePlayer;
     private float nextVisionCheckTime;
     private float nextWanderTargetTime;
+    private float nextDoorCheckTime;
 
     private void Awake()
     {
@@ -140,6 +146,12 @@ public class MomChase : MonoBehaviour
 
         if (!agent.isOnNavMesh)
             return;
+
+        if (Time.time >= nextDoorCheckTime)
+        {
+            nextDoorCheckTime = Time.time + doorCheckInterval;
+            TryOpenNearbyDoors();
+        }
 
         bool playerIsHiding =
             playerHiding != null && playerHiding.IsHiding;
@@ -298,6 +310,29 @@ public class MomChase : MonoBehaviour
     {
         agent.speed = speed;
         currentSpeed = agent.speed;
+    }
+
+    private void TryOpenNearbyDoors()
+    {
+        Vector3 checkCenter =
+            transform.position +
+            transform.forward * (doorCheckDistance * 0.6f) +
+            Vector3.up * 1.0f;
+
+        Collider[] hits = Physics.OverlapSphere(checkCenter, doorCheckRadius);
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider hit = hits[i];
+            if (hit == null)
+                continue;
+
+            DoorInteractable door = hit.GetComponentInParent<DoorInteractable>();
+            if (door != null && door.CanOpen && !door.IsOpen && !door.IsAnimating)
+            {
+                door.OpenByAI();
+            }
+        }
     }
 
     private bool TryChooseRandomDestination()
