@@ -27,6 +27,7 @@ public class PlayerInteractor : MonoBehaviour
     private InspectableObject messageInspectable;
 
     private ToiletInteractable currentToilet;
+    private BedInteractable currentBed;
     private bool interactionLocked;
     public bool IsInteractionLocked => interactionLocked;
 
@@ -113,6 +114,29 @@ public class PlayerInteractor : MonoBehaviour
                     interactionPrompt.gameObject.SetActive(false);
             }
         }
+        else if (currentBed != null)
+        {
+            string prompt = currentBed.GetPrompt();
+            if (currentBed.CanInteract && !string.IsNullOrEmpty(prompt))
+            {
+                if (interactionPrompt != null)
+                {
+                    interactionPrompt.text = prompt;
+                    interactionPrompt.gameObject.SetActive(true);
+                }
+
+                if (Keyboard.current != null &&
+                    Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    currentBed.Interact(this);
+                }
+            }
+            else
+            {
+                if (interactionPrompt != null)
+                    interactionPrompt.gameObject.SetActive(false);
+            }
+        }
         else if (currentDoor != null)
         {
             if (interactionPrompt != null)
@@ -156,6 +180,7 @@ public class PlayerInteractor : MonoBehaviour
         currentHideSpot = null;
         currentInspectable = null;
         currentToilet = null;
+        currentBed = null;
 
         if (playerCamera == null)
             return;
@@ -182,11 +207,20 @@ public class PlayerInteractor : MonoBehaviour
 
             if (currentHideSpot == null && currentToilet == null)
             {
+                currentBed =
+                    hit.collider.GetComponentInParent<BedInteractable>();
+            }
+
+            if (currentHideSpot == null &&
+                currentToilet == null &&
+                currentBed == null)
+            {
                 currentDoor =
                     hit.collider.GetComponentInParent<DoorInteractable>();
             }
 
             if (currentHideSpot == null &&
+                currentBed == null &&
                 currentDoor == null)
             {
                 currentInspectable =

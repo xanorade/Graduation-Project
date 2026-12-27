@@ -151,6 +151,26 @@ public class DoorInteractable : MonoBehaviour
         StartCoroutine(RotateDoor(openAngle));
     }
 
+    public void ForceCloseAndLock()
+    {
+        StopAllCoroutines();
+
+        if (doorPivot != null)
+        {
+            doorPivot.localRotation =
+                baseLocalRotation * Quaternion.Euler(0f, closedAngle, 0f);
+        }
+
+        isOpen = false;
+        isAnimating = false;
+        canOpen = false;
+    }
+
+    public void SetCanOpen(bool value)
+    {
+        canOpen = value;
+    }
+
     private void PlayDoorSound(bool opening)
     {
         if (doorAudioSource == null)

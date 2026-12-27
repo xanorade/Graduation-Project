@@ -17,7 +17,7 @@ public class StoryTimelineController : MonoBehaviour
     [SerializeField] private float connectionThickness = 5f;
     [SerializeField] private MainMenuController mainMenuController;
 
-    private void Start()
+    private void OnEnable()
     {
         GenerateTimeline();
     }
@@ -33,7 +33,9 @@ public class StoryTimelineController : MonoBehaviour
         // Önce eski oluşturulan objeleri temizle.
         for (int i = timelineContent.childCount - 1; i >= 0; i--)
         {
-            Destroy(timelineContent.GetChild(i).gameObject);
+            GameObject child = timelineContent.GetChild(i).gameObject;
+            child.SetActive(false);
+            Destroy(child);
         }
 
         // 1. Önce bağlantı çizgilerini oluştur.
@@ -113,17 +115,20 @@ public class StoryTimelineController : MonoBehaviour
             if (nodeButton != null)
             {
                 StoryStateSnapshot snapshot = nodeData.ReplaySnapshot;
+                bool isDiscovered = IsNodeDiscovered(nodeData);
+                bool canReplay = isDiscovered && snapshot != null && mainMenuController != null;
 
-                if (snapshot != null && mainMenuController != null)
+                nodeButton.interactable = canReplay;
+
+                if (canReplay)
                 {
                     nodeButton.onClick.AddListener(() =>
                     {
                         Debug.Log("TIMELINE NODE CLICKED: " + snapshot.name);
-
                         mainMenuController.LaunchSnapshot(snapshot);
                     });
                 }
-                else
+                else if (isDiscovered && (snapshot == null || mainMenuController == null))
                 {
                     Debug.LogWarning(
                         "Node click bağlantısı yapılamadı: " + nodeData.NodeID

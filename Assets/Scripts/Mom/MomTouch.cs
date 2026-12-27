@@ -112,6 +112,29 @@ public class MomTouchDeath : MonoBehaviour
             blackScreenDuration
         );
 
+        if (StoryLaunchData.ActiveCheckpointSnapshot != null)
+        {
+            if (SaveManager.Instance != null)
+            {
+                SaveManager.Instance.RestoreCheckpoint(
+                    StoryLaunchData.ActiveCheckpointSnapshot
+                );
+            }
+
+            StoryLaunchData.SelectedSnapshot =
+                StoryLaunchData.ActiveCheckpointSnapshot;
+            StoryLaunchData.SkipWakeUpIntro = true;
+        }
+        else
+        {
+            if (SaveManager.Instance != null)
+            {
+                SaveManager.Instance.StartNewRun();
+            }
+
+            StoryLaunchData.ClearAll();
+        }
+
         string currentScene =
             SceneManager.GetActiveScene().name;
 

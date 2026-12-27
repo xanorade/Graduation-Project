@@ -8,6 +8,7 @@ public class CollectedItemVisual : MonoBehaviour
     private void Start()
     {
         if (StoryInventory.Instance != null &&
+            SaveManager.Instance != null &&
             StoryInventory.Instance.HasItem(itemID))
         {
             gameObject.SetActive(false);

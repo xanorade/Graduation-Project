@@ -21,12 +21,22 @@ public class ToiletInteractable : MonoBehaviour
     [Header("Events")]
     [SerializeField] private UnityEvent onToiletUsed;
 
+    [Header("Story References")]
+    [SerializeField] private DoorInteractable bathroomDoor;
+    [SerializeField] private BathroomMirrorDecision mirrorDecision;
+
     private bool isUsing;
     private bool hasBeenUsed;
     private bool previousControllerState;
 
     public bool CanInteract => !isUsing && !hasBeenUsed;
     public bool HasBeenUsed => hasBeenUsed;
+
+    public void ForceSetUsed()
+    {
+        hasBeenUsed = true;
+        isUsing = false;
+    }
 
     private void Awake()
     {
@@ -84,6 +94,22 @@ public class ToiletInteractable : MonoBehaviour
 
         yield return FadeScreen(0f, 1f);
 
+        bool hasDolls = StoryInventory.Instance != null &&
+                        StoryInventory.Instance.HasItem("dolls");
+
+        if (hasDolls)
+        {
+            if (bathroomDoor != null)
+                bathroomDoor.ForceCloseAndLock();
+        }
+        else if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.DiscoverNode("decision_dolls");
+            SaveManager.Instance.DiscoverNode("route_no_dolls");
+            SaveManager.Instance.SetChoice("leave_dolls");
+            SaveManager.Instance.SetFlag("quiet_sleep_ready");
+        }
+
         // Toilet usage duration.
         yield return new WaitForSecondsRealtime(blackoutDuration);
 
@@ -95,22 +121,41 @@ public class ToiletInteractable : MonoBehaviour
         yield return FadeScreen(1f, 0f);
 
         blackoutCanvasGroup.blocksRaycasts = false;
+        isUsing = false;
+
+        if (hasDolls && mirrorDecision != null)
+        {
+            mirrorDecision.BeginDecision();
+            yield break;
+        }
+
+        if (hasDolls && mirrorDecision == null)
+        {
+            Debug.LogError(
+                "ToiletInteractable: mirrorDecision atanmamış! Softlock önleniyor.",
+                this
+            );
+
+            if (bathroomDoor != null)
+                bathroomDoor.SetCanOpen(true);
+        }
 
         // Restore player movement.
         playerController.enabled = previousControllerState;
 
         playerInteractor.SetInteractionLocked(false);
 
-        isUsing = false;
+        if (!hasDolls)
+        {
+            // Start dialogue through DialogueManager.
+            bool dialogueStarted = dialogueManager.PlayDialogue(
+                afterUseSequence
+            );
 
-        // Start dialogue through DialogueManager.
-        bool dialogueStarted = dialogueManager.PlayDialogue(
-            afterUseSequence
-        );
-
-        Debug.Log(
-            "After Toilet Dialogue Started: " + dialogueStarted
-        );
+            Debug.Log(
+                "After Toilet Dialogue Started: " + dialogueStarted
+            );
+        }
     }
 
     private IEnumerator FadeScreen(float startAlpha, float endAlpha)

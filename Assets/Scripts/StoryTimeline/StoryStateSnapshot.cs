@@ -16,4 +16,10 @@ public class StoryStateSnapshot : ScriptableObject
 
     [Header("Story Choices")]
     public string[] startingChoices;
+
+    [Header("World State")]
+    public bool redLightsActive = false;
+    public bool momActive = false;
+    public bool sprintUnlocked = false;
+    public bool toiletAlreadyUsed = false;
 }

@@ -9,6 +9,12 @@ public class MainMenuController : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameObject storyTimelinePanel;
 
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     public void PlayGame()
     {
         if (SaveManager.Instance == null)
@@ -19,8 +25,7 @@ public class MainMenuController : MonoBehaviour
 
         SaveManager.Instance.StartNewRun();
 
-        StoryLaunchData.SkipWakeUpIntro = false;
-        StoryLaunchData.SelectedSnapshot = null;
+        StoryLaunchData.ClearAll();
 
         SceneManager.LoadScene(gameSceneName);
     }
@@ -67,6 +72,7 @@ public class MainMenuController : MonoBehaviour
         }
 
         StoryLaunchData.SelectedSnapshot = snapshot;
+        StoryLaunchData.SetCheckpoint(snapshot);
         StoryLaunchData.SkipWakeUpIntro = true;
 
         SceneManager.LoadScene(gameSceneName);
