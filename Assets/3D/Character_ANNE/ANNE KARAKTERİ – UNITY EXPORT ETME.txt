@@ -1,0 +1,82 @@
+ANNE KARAKTERİ – UNITY EXPORT ETME NOTLARI
+
+ 1. FBX DOSYALARI
+
+Her iki FBX dosyasının içerisinde character mesh ( anne modeli), skeleton/joints ve farklı + özel animasyonları bulunmaktadır.
+
+Ekstra olarak animasyonlanmamış sadece riglenmiş temiz anne modeli de bırakıyorum(aa.FBX) . Eğer olmazsa bu dosya Mixamoya atıp animasyon alabilir.
+
+
+FBX 1 – Running / Fast Walking
+- Annenin koşma ve hızlı yürüme animasyonunu içerir.
+- Başlangıçta bu iki hareket ayrı animasyonlar olarak planlanmıştı. Ancak Unity'de aralarında geçiş sorunları yaşanmaması için tek animasyon üzerinde birleştirildi. Bu zamanımı boşa gitmesine sebep oldu.
+- Animasyon hem hızlı yürüme hem de koşma hareketine benzeyecek şekilde hazırlandı. 
+- Unity tarafında karakterin hareket hızı ve animasyon oynatma hızı ayarlanarak hareket temposu kontrol edilmeli.
+
+FBX 2 – Catch Animation
+- Çocuk anne tarafından yakalandığında oynatılacak özel animasyondur. 1. Bakış açısına göre animasyonlandı.
+- Çocuk yakalandığında bu animasyona geçiş yapılmalı. LAKIN KOŞMA/FAST WALKINGLE GEÇİŞİ YOK!!!
+
+ÖNEMLİ NOT!!!!!: İki FBX dosyası farklı animasyonlar içerse de karakter mesh'i ve skeleton yapısı aynıdır.
+
+- İki dosyadaki karakter modelleri aynıdır.
+- Skeleton / Joint hierarchy yapıları aynıdır.
+- Dosyalar yalnızca animasyon bakımından farklıdır.
+- İki FBX'i iki farklı karakter olarak değerlendirmeyin.
+- Tek bir anne karakteri, iki FBX içerisinde bulunan animasyonları kullanacak şekilde ayarlanmalı.
+
+3. TEXTURE VE MATERIAL AKTARIMI
+
+Material ve texture dosyalarını Unity URP pipeline'ına uygun şekilde hazırladım. Bu nedenle Maya içerisinde texture ataması yapmadım (yaparsam bu sefer unitye aktarınca metallic ve roughness gitmiyor). Texture dosyalarını ayrıca koydum.
+
+**Texture'ların doğru mesh ve material bölgelerine eşleştirilmesi gerekiyor:**
+
+| Texture --->  Atanacağı bölge |
+
+| EyeWhite | Gözlerin beyaz kısmı |
+| EyeBall | Göz küresi / iris bölgesi |
+| Body | Karakterin bedeni ve cildi |
+| Hair | Saçlar |
+| Dress | Elbise |
+| Shoes | Ayakkabılar |
+| Dugme | Elbise düğmeleri |
+| Yaka | Elbise yakası |
+
+Texture'ları ilgili Material slotlarına doğru şekilde bağlayın. Her bölgenin kendi material'ını kullandığından emin olun.
+
+Unity URP Material Ayarları
+
+Her materyal için üç farklı texture dosyası bulunuyor:
+
+Base Color (Albedo): Materyalin ana rengini ve renk detaylarını belirler. Unity URP Lit → Base Map slotuna atanmalı.
+
+Mask Map: Metallic, Ambient Occlusion ve Smoothness gibi yüzey özelliklerini kanalları üzerinden kontrol eder. Unity URP Lit shader'ında doğrudan standart bir Mask Map slotu bulunmadığından kanal eşleştirmesi ve shader ayarları kontrol edilmeli. URP'nin Metallic workflow'unda genellikle Metallic ve Smoothness değerleri ayrı şekilde ayarlanır.
+
+Normal Map: Unity'de Texture Type → Normal Map olarak ayarlanmalı ve ilgili materyalin Normal Map slotuna atanmalı.
+
+Önemli – Koyu renk sorunu
+
+Unity'ye aktarıldığında texture renkleri bazen Maya'daki render'a göre daha koyu görünebilir.
+
+Böyle bir durumda:
+
+Base Map'in renk çarpanının beyaz (1,1,1) olduğundan emin olun.
+
+Material shader'ının URP/Lit olduğunu kontrol edin.
+
+Normal Map'in import ayarlarını kontrol edin.
+
+Mask Map kanallarının doğru yorumlandığından emin olun.
+
+Lighting ve Exposure ayarlarını kontrol edin.
+
+Not: Mask Map'in kanal düzeni export sırasında kullanılan preset'e göre değişebilir. Bu nedenle texture dosyalarını otomatik olarak standart bir Metallic Map gibi değerlendirmeyin.
+
+4. KARAKTERİN REFERANS GÖRÜNTÜSÜ
+
+Dosyaya Maya'da render aldığım, karakterin tamamlanmış görünümünü gösteren ekran görüntüsünü ekleyeceğim.
+
+Bu görüntüyü texture ve material eşleştirmelerinde referans olarak kullanabilirsiniz. Unity'deki son görünümün bu render'a mümkün olduğunca yakın olması 
+lazım böylelikle karakter görünümünü kaybetmesin.
+
+5- Genel not: Hem animasyon export hem de texture export yöntemleri aiye sorularak yapıldı eğer hata çıkarsa ai hata yapmış demektir. Yakın zamanda beni bilgilendir düzeltmeye çalışırım.

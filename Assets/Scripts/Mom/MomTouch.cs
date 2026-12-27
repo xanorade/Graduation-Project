@@ -8,7 +8,11 @@ public class MomTouchDeath : MonoBehaviour
     [Header("Death Screen")]
     [SerializeField] private CanvasGroup deathScreen;
 
+    [Header("Mom")]
+    [SerializeField] private MomChase mom;
+
     [Header("Death Settings")]
+    [SerializeField] private float catchAnimDelay = 1.5f;
     [SerializeField] private float fadeDuration = 0.25f;
     [SerializeField] private float blackScreenDuration = 2f;
 
@@ -37,6 +41,12 @@ public class MomTouchDeath : MonoBehaviour
             return;
 
         isPlayerDead = true;
+
+        if (mom == null)
+            mom = GetComponentInParent<MomChase>();
+
+        if (mom != null)
+            mom.OnCaught();
 
         StartCoroutine(DeathSequence(player));
     }
@@ -67,6 +77,8 @@ public class MomTouchDeath : MonoBehaviour
 
             yield break;
         }
+
+        yield return new WaitForSeconds(catchAnimDelay);
 
         deathScreen.gameObject.SetActive(true);
         deathScreen.alpha = 0f;

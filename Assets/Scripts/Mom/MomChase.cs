@@ -8,6 +8,12 @@ public class MomChase : MonoBehaviour
     [SerializeField] private Transform eyePoint;
     [SerializeField] private Transform playerSightPoint;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private Animator animator;
+
+    [Header("Animation Sync")]
+    [SerializeField] private float animRefSpeed = 6f;
+    [SerializeField] private float minAnimMultiplier = 0.35f;
+    [SerializeField] private float stopVelocityThreshold = 0.1f;
 
     [Header("Vision")]
     [SerializeField] private float visionDistance = 20f;
@@ -51,6 +57,9 @@ public class MomChase : MonoBehaviour
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
 
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>(true);
+
         wanderCountdown = timeBeforeWandering;
         isWandering = false;
 
@@ -72,8 +81,60 @@ public class MomChase : MonoBehaviour
 
 
 
+    private static readonly int SpeedMultiplierHash =
+        Animator.StringToHash("SpeedMultiplier");
+    private static readonly int CatchHash =
+        Animator.StringToHash("Catch");
+
+    private void UpdateAnimatorSpeed()
+    {
+        if (animator == null || agent == null)
+            return;
+
+        float velocity = agent.velocity.magnitude;
+
+        float multiplier = velocity < stopVelocityThreshold
+            ? 0f
+            : Mathf.Clamp(
+                velocity / Mathf.Max(0.01f, animRefSpeed),
+                minAnimMultiplier,
+                2f);
+
+        animator.SetFloat(SpeedMultiplierHash, multiplier);
+    }
+
+    public void OnCaught()
+    {
+        if (agent != null)
+        {
+            if (agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+                agent.isStopped = true;
+            }
+
+            agent.velocity = Vector3.zero;
+        }
+
+        if (player != null)
+        {
+            Vector3 lookTarget = player.position;
+            lookTarget.y = transform.position.y;
+
+            if ((lookTarget - transform.position).sqrMagnitude > 0.0001f)
+                transform.LookAt(lookTarget);
+        }
+
+        if (animator != null)
+            animator.SetTrigger(CatchHash);
+
+        enabled = false;
+    }
+
     private void Update()
     {
+        UpdateAnimatorSpeed();
+
         if (player == null || agent == null)
             return;
 
