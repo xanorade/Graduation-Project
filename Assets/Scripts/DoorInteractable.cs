@@ -25,6 +25,11 @@ public class DoorInteractable : MonoBehaviour
 
     [SerializeField] private float rotationDuration = 0.5f;
 
+    [Header("Door Audio")]
+    [SerializeField] private AudioSource doorAudioSource;
+    [SerializeField] private AudioClip openSound;
+    [SerializeField] private AudioClip closeSound;
+
     [Header("Story Conditions")]
     [SerializeField] private ToiletInteractable toiletInteractable;
 
@@ -58,6 +63,17 @@ public class DoorInteractable : MonoBehaviour
         doorPivot.localRotation =
             baseLocalRotation *
             Quaternion.Euler(0f, initialAngle, 0f);
+
+        if (doorAudioSource != null)
+        {
+            doorAudioSource.playOnAwake = false;
+            doorAudioSource.spatialBlend = 1f;
+            doorAudioSource.rolloffMode =
+                AudioRolloffMode.Logarithmic;
+
+            doorAudioSource.minDistance = 1f;
+            doorAudioSource.maxDistance = 10f;
+        }
     }
 
     public string GetPrompt()
@@ -112,11 +128,24 @@ public class DoorInteractable : MonoBehaviour
             }
         }
 
+        PlayDoorSound(isOpen);
+
         float targetAngle = isOpen
             ? openAngle
             : closedAngle;
 
         StartCoroutine(RotateDoor(targetAngle));
+    }
+
+    private void PlayDoorSound(bool opening)
+    {
+        if (doorAudioSource == null)
+            return;
+
+        AudioClip clip = opening ? openSound : closeSound;
+
+        if (clip != null)
+            doorAudioSource.PlayOneShot(clip);
     }
 
     private IEnumerator RotateDoor(float targetAngle)

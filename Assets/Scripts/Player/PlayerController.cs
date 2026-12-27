@@ -68,8 +68,8 @@ public class PlayerController : MonoBehaviour
         jumpInput.started += Jumped;
         */
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+      Cursor.lockState = CursorLockMode.Locked;
+    Cursor.visible = false;
 
         currentMoveSpeed = WalkSpeed;
         currentRunDuration = RunDuration;

@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -34,6 +33,13 @@ public class WakeUpIntro : MonoBehaviour
 
     private void Start()
     {
+        if (StoryLaunchData.SkipWakeUpIntro)
+        {
+            StoryLaunchData.SkipWakeUpIntro = false;
+            enabled = false;
+            return;
+        } 
+
         if (cameraPivot == null)
         {
             Debug.LogError("CameraPivot atanmamis!", this);

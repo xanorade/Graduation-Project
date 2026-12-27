@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc5f7753c65a7c4098c22e289682128, type: 3}
+  m_Name: SSS_Route_TakeDolls
+  m_EditorClassIdentifier: Assembly-CSharp::StoryStateSnapshot
+  chapterID: chapter_01
+  startNodeID: route_dolls
+  spawnPointID: dolls_decision_start
+  startingFlags:
+  - item_dolls
+  startingChoices:
+  - take_dolls

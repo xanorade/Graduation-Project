@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -43,6 +42,7 @@ public class MomChase : MonoBehaviour
     private CharacterController playerCharacterController;
 
     private bool canSeePlayer;
+    public bool IsPlayerVisible => canSeePlayer;
     private float nextVisionCheckTime;
     private float nextWanderTargetTime;
 

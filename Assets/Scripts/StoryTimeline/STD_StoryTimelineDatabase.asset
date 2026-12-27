@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d62e3549f94946542b1689e7d3f4b7ee, type: 3}
+  m_Name: STD_StoryTimelineDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::StoryTimelineDatabase
+  startingNode: {fileID: 11400000, guid: 1d63d4a4ad1cd3841bfadd1299d7db8a, type: 2}
+  allNodes:
+  - {fileID: 11400000, guid: 1d63d4a4ad1cd3841bfadd1299d7db8a, type: 2}
+  - {fileID: 11400000, guid: cee2d93885c0f914ebc15f26fba04ca1, type: 2}
+  - {fileID: 11400000, guid: f9ee1fcdc96dda44691d1bf9173f9515, type: 2}
+  - {fileID: 11400000, guid: 31d6caaf87cd09e44bd3e4ab11fc1e15, type: 2}
+  - {fileID: 11400000, guid: 6e825ea8cbf486543bf664b6dcd9933a, type: 2}
+  - {fileID: 11400000, guid: 17781af6f7bc3834085d4e08bd9875d0, type: 2}
+  - {fileID: 11400000, guid: 57455e90b44761d4f91f42a1c338f463, type: 2}
+  - {fileID: 11400000, guid: df9a5d560ac44e1419c0584ad14a25fb, type: 2}
+  - {fileID: 11400000, guid: 53cc297876fc63b42898a2c0faa6c1a0, type: 2}
+  - {fileID: 11400000, guid: 7d2fae767e063cf4590ae14d12acc162, type: 2}
+  - {fileID: 11400000, guid: 2b3e10de5c7eb734fad8c94f0ad6cee8, type: 2}

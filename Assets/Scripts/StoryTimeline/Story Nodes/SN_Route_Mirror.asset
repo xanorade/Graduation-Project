@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 063860216a28bab49bf39630bb2e6c92, type: 3}
+  m_Name: SN_Route_Mirror
+  m_EditorClassIdentifier: Assembly-CSharp::StoryNodeData
+  nodeID: route_mirror
+  nodeTitle: Look at Mirror
+  description: 
+  nodeType: 2
+  isSecret: 0
+  nextNodes:
+  - {fileID: 11400000, guid: 17781af6f7bc3834085d4e08bd9875d0, type: 2}
+  timelinePosition: {x: 300, y: 300}
+  replaySnapshot: {fileID: 0}
