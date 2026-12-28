@@ -25,6 +25,12 @@ public class ToiletInteractable : MonoBehaviour
     [SerializeField] private DoorInteractable bathroomDoor;
     [SerializeField] private BathroomMirrorDecision mirrorDecision;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource flushAudioSource;
+    [SerializeField] private AudioClip toiletFlushClip;
+    [SerializeField] private float flushVolume = 0.8f;
+    [SerializeField] private float flushDelayInBlackout = 2.5f;
+
     private bool isUsing;
     private bool hasBeenUsed;
     private bool previousControllerState;
@@ -110,8 +116,17 @@ public class ToiletInteractable : MonoBehaviour
             SaveManager.Instance.SetFlag("quiet_sleep_ready");
         }
 
-        // Toilet usage duration.
-        yield return new WaitForSecondsRealtime(blackoutDuration);
+        // Toilet usage duration (play flush sound inside blackout without altering total duration).
+        float clampedFlushDelay = Mathf.Clamp(flushDelayInBlackout, 0f, blackoutDuration);
+        if (clampedFlushDelay > 0f)
+            yield return new WaitForSecondsRealtime(clampedFlushDelay);
+
+        if (flushAudioSource != null && toiletFlushClip != null)
+            flushAudioSource.PlayOneShot(toiletFlushClip, flushVolume);
+
+        float remainingBlackout = Mathf.Max(0f, blackoutDuration - clampedFlushDelay);
+        if (remainingBlackout > 0f)
+            yield return new WaitForSecondsRealtime(remainingBlackout);
 
         hasBeenUsed = true;
 

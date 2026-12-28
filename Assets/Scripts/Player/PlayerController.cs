@@ -49,6 +49,9 @@ public class PlayerController : MonoBehaviour
     private bool canSprint = false;
     public bool CanSprint => canSprint;
 
+    private bool isSprinting = false;
+    public bool IsSprinting => isSprinting;
+
     private Vector3 moveDirection = Vector3.zero;
     private float lookAngle = 0.0f;
 
@@ -112,6 +115,7 @@ public class PlayerController : MonoBehaviour
 
         if (isExhausted && currentRunDuration < RunDuration)
         {
+            isSprinting = false;
             currentMoveSpeed = SlowWalkSpeed;
             currentRunDuration += Time.deltaTime;
 
@@ -128,6 +132,7 @@ public class PlayerController : MonoBehaviour
     runInput.IsPressed() &&
     moveVector.sqrMagnitude > 0f)
             {
+                isSprinting = true;
                 currentMoveSpeed = RunSpeed;
                 currentRunDuration -= Time.deltaTime;
 
@@ -139,6 +144,7 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
+                isSprinting = false;
                 currentMoveSpeed = WalkSpeed;
 
                 currentRunDuration += Time.deltaTime;

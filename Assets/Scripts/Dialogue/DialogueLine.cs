@@ -31,6 +31,7 @@ public class DialogueLine
 
     [Header("Audio (Future Use)")]
     [SerializeField] private AudioClip voiceClip;
+    [SerializeField] private float blipPitchMultiplier = 1f;
 
     public string SpeakerName => speakerName;
     public string DialogueText => dialogueText;
@@ -44,4 +45,5 @@ public class DialogueLine
     public float PauseAfter => pauseAfter;
 
     public AudioClip VoiceClip => voiceClip;
+    public float BlipPitchMultiplier => blipPitchMultiplier > 0.01f ? blipPitchMultiplier : 1f;
 }

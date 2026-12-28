@@ -46,6 +46,16 @@ public class WindowAudio : MonoBehaviour
             audioSource.Play();
     }
 
+    private void Start()
+    {
+        if (player == null)
+        {
+            PlayerController pc = FindFirstObjectByType<PlayerController>();
+            if (pc != null)
+                player = pc.transform;
+        }
+    }
+
     private void Update()
     {
         if (player == null || audioSource == null)
@@ -58,7 +68,7 @@ public class WindowAudio : MonoBehaviour
 
         if (distance >= maxDistance)
         {
-            targetVolume = 0f;
+            targetVolume = minVolume;
         }
         else
         {
