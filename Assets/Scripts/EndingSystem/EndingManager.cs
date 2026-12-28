@@ -27,12 +27,18 @@ public class EndingManager : MonoBehaviour
     [SerializeField] private float postTypewriterDelay = 0.3f;
     [SerializeField] private float buttonFadeDuration = 0.6f;
 
+    [Header("Ending Music")]
+    [SerializeField] private AudioSource endingMusicSource;
+    [SerializeField] private float musicFadeInDuration = 1.0f;
+    [SerializeField] private float otherAudioFadeOutDuration = 0.6f;
+
     [Header("Testing")]
     [SerializeField] private EndingData testEnding;
 
     private bool endingCompleted;
     private bool canReturnToTitle;
     private bool isReturningToTitle;
+    private Coroutine musicFadeRoutine;
 
     public bool IsEndingActive => endingCompleted;
 
@@ -56,6 +62,16 @@ public class EndingManager : MonoBehaviour
             returnToMenuButton.onClick.GetPersistentEventCount() == 0)
         {
             returnToMenuButton.onClick.AddListener(ReturnToTitle);
+        }
+
+        if (endingMusicSource == null)
+            endingMusicSource = GetComponent<AudioSource>();
+
+        if (endingMusicSource != null)
+        {
+            endingMusicSource.playOnAwake = false;
+            endingMusicSource.spatialBlend = 0f;
+            endingMusicSource.ignoreListenerPause = true;
         }
     }
 
@@ -156,6 +172,15 @@ public class EndingManager : MonoBehaviour
         Debug.Log(
             "Ending completed: " + endingData.EndingName
         );
+
+        StartCoroutine(FadeOutOtherAudioSources());
+
+        if (endingData.endingMusic != null && endingMusicSource != null)
+        {
+            if (musicFadeRoutine != null)
+                StopCoroutine(musicFadeRoutine);
+            musicFadeRoutine = StartCoroutine(PlayEndingMusicRoutine(endingData));
+        }
 
         if (endingScreenPanel != null)
         {
@@ -300,14 +325,103 @@ public class EndingManager : MonoBehaviour
         return leftClick || spacePressed;
     }
 
+    private IEnumerator FadeOutOtherAudioSources()
+    {
+        AudioSource[] allSources = FindObjectsByType<AudioSource>(
+            FindObjectsInactive.Exclude,
+            FindObjectsSortMode.None
+        );
+
+        var targets = new System.Collections.Generic.List<(AudioSource source, float startVol)>();
+        foreach (AudioSource src in allSources)
+        {
+            if (src == null || src == endingMusicSource)
+                continue;
+
+            if (src.isPlaying)
+                targets.Add((src, src.volume));
+        }
+
+        if (targets.Count == 0)
+            yield break;
+
+        float elapsed = 0f;
+        float safeDuration = Mathf.Max(0.01f, otherAudioFadeOutDuration);
+
+        while (elapsed < safeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / safeDuration);
+
+            foreach (var entry in targets)
+            {
+                if (entry.source != null)
+                    entry.source.volume = Mathf.Lerp(entry.startVol, 0f, t);
+            }
+
+            yield return null;
+        }
+
+        foreach (var entry in targets)
+        {
+            if (entry.source != null)
+            {
+                entry.source.volume = 0f;
+                entry.source.Stop();
+            }
+        }
+    }
+
+    private IEnumerator PlayEndingMusicRoutine(EndingData endingData)
+    {
+        endingMusicSource.Stop();
+        endingMusicSource.clip = endingData.endingMusic;
+        endingMusicSource.loop = endingData.loopMusic;
+        endingMusicSource.volume = 0f;
+        endingMusicSource.Play();
+
+        float targetVol = Mathf.Clamp01(endingData.musicVolume);
+        float elapsed = 0f;
+        float safeDuration = Mathf.Max(0.01f, musicFadeInDuration);
+
+        while (elapsed < safeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / safeDuration);
+            endingMusicSource.volume = Mathf.Lerp(0f, targetVol, t);
+            yield return null;
+        }
+
+        endingMusicSource.volume = targetVol;
+        musicFadeRoutine = null;
+    }
+
+    private void StopEndingMusic()
+    {
+        if (musicFadeRoutine != null)
+        {
+            StopCoroutine(musicFadeRoutine);
+            musicFadeRoutine = null;
+        }
+
+        if (endingMusicSource != null)
+            endingMusicSource.Stop();
+    }
+
     public void ReturnToTitle()
     {
         if (isReturningToTitle)
             return;
 
         isReturningToTitle = true;
+        StopEndingMusic();
         StoryLaunchData.ClearAll();
         SceneManager.LoadScene(titleSceneName);
+    }
+
+    private void OnDestroy()
+    {
+        StopEndingMusic();
     }
 
     public void TestEnding()

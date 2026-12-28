@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SN_Ending_Mirror
   m_EditorClassIdentifier: Assembly-CSharp::StoryNodeData
   nodeID: ending_mirror
-  nodeTitle: The Reflection
+  nodeTitle: Not My Face
   description: 
   nodeType: 3
   isSecret: 0

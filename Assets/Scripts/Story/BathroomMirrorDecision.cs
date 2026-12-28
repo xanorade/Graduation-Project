@@ -42,6 +42,20 @@ public class BathroomMirrorDecision : MonoBehaviour
     [Header("Fade Settings")]
     [SerializeField] private float mirrorFadeDuration = 1.2f;
 
+    [Header("Mirror Reveal & Faint")]
+    [SerializeField] private Renderer mirrorQuadRenderer;
+    [SerializeField] private float mirrorRevealDuration = 0.75f;
+    [SerializeField] private float mirrorPeakEmission = 0.45f;
+    [SerializeField] private float preFaintHoldDuration = 0.35f;
+    [SerializeField] private bool enableFaintCameraDrop = true;
+    [SerializeField] private float faintDropY = -0.35f;
+    [SerializeField] private float faintRollZ = 14f;
+    [SerializeField] private float faintDuration = 1.2f;
+
+    private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
+    private static readonly int EmissionColorPropId = Shader.PropertyToID("_EmissionColor");
+    private MaterialPropertyBlock mirrorPropBlock;
+
     private bool decisionStarted;
     private bool awaitingChoice;
     private bool choiceMade;
@@ -62,6 +76,31 @@ public class BathroomMirrorDecision : MonoBehaviour
         {
             yellAtDollsButton.onClick.AddListener(OnChooseYellAtDolls);
         }
+
+        ApplyMirrorReveal(0f);
+    }
+
+    private void Start()
+    {
+        ApplyMirrorReveal(0f);
+    }
+
+    private void ApplyMirrorReveal(float t)
+    {
+        if (mirrorQuadRenderer == null)
+            return;
+
+        if (mirrorPropBlock == null)
+            mirrorPropBlock = new MaterialPropertyBlock();
+
+        float clamped = Mathf.Clamp01(t);
+        Color baseColor = Color.Lerp(Color.black, Color.white, clamped);
+        Color emissionColor = Color.Lerp(Color.black, Color.white * mirrorPeakEmission, clamped);
+
+        mirrorQuadRenderer.GetPropertyBlock(mirrorPropBlock);
+        mirrorPropBlock.SetColor(BaseColorPropId, baseColor);
+        mirrorPropBlock.SetColor(EmissionColorPropId, emissionColor);
+        mirrorQuadRenderer.SetPropertyBlock(mirrorPropBlock);
     }
 
     private void Update()
@@ -215,8 +254,12 @@ public class BathroomMirrorDecision : MonoBehaviour
     {
         ResolveReferences();
 
-        if (orientCameraToMirror && mirrorLookTarget != null)
-            StartCoroutine(OrientCameraToTarget(mirrorLookTarget, cameraOrientDuration));
+        Transform lookTarget = mirrorLookTarget != null
+            ? mirrorLookTarget
+            : (mirrorQuadRenderer != null ? mirrorQuadRenderer.transform : null);
+
+        if (orientCameraToMirror && lookTarget != null)
+            StartCoroutine(OrientCameraToTarget(lookTarget, cameraOrientDuration));
 
         if (cabinetDoor != null)
             yield return StartCoroutine(cabinetDoor.CloseDoorRoutine());
@@ -225,7 +268,21 @@ public class BathroomMirrorDecision : MonoBehaviour
             yield return new WaitForSecondsRealtime(postCloseDelay);
 
         if (cameraShake != null)
-            cameraShake.PlayShake(shakeDuration, shakePosIntensity, shakeRotIntensity, shakeFrequency);
+            cameraShake.StartContinuousShake(shakePosIntensity, shakeRotIntensity, shakeFrequency);
+
+        if (mirrorQuadRenderer != null)
+        {
+            float elapsed = 0f;
+            float safeReveal = Mathf.Max(0.01f, mirrorRevealDuration);
+            while (elapsed < safeReveal)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / safeReveal));
+                ApplyMirrorReveal(t);
+                yield return null;
+            }
+            ApplyMirrorReveal(1f);
+        }
 
         bool dialogueStarted = false;
         if (dialogueManager != null && lookMirrorDialogue != null)
@@ -299,29 +356,79 @@ public class BathroomMirrorDecision : MonoBehaviour
 
     private IEnumerator MirrorEndingSequence()
     {
+        ResolveReferences();
+
+        if (preFaintHoldDuration > 0f)
+            yield return new WaitForSecondsRealtime(preFaintHoldDuration);
+
+        Transform pivot = cameraShake != null ? cameraShake.transform : null;
+        Vector3 basePivotPos = pivot != null ? pivot.localPosition : Vector3.zero;
+        Quaternion basePivotRot = pivot != null ? pivot.localRotation : Quaternion.identity;
+        Vector3 dropPosOffset = new Vector3(0f, faintDropY, 0f);
+        Quaternion dropRotOffset = Quaternion.Euler(8f, 0f, faintRollZ);
+
         if (fadeCanvasGroup != null)
         {
             fadeCanvasGroup.gameObject.SetActive(true);
             fadeCanvasGroup.alpha = 0f;
             fadeCanvasGroup.blocksRaycasts = true;
+        }
 
-            float elapsed = 0f;
-            while (elapsed < mirrorFadeDuration)
+        float totalDuration = enableFaintCameraDrop
+            ? Mathf.Max(mirrorFadeDuration, faintDuration)
+            : mirrorFadeDuration;
+        float elapsed = 0f;
+
+        while (elapsed < totalDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            if (fadeCanvasGroup != null)
             {
-                elapsed += Time.unscaledDeltaTime;
-                float t = mirrorFadeDuration <= 0f
+                float ft = mirrorFadeDuration <= 0f
                     ? 1f
                     : Mathf.Clamp01(elapsed / mirrorFadeDuration);
-                fadeCanvasGroup.alpha = t;
-                yield return null;
+                fadeCanvasGroup.alpha = ft;
             }
 
+            if (enableFaintCameraDrop)
+            {
+                float dt = faintDuration <= 0f
+                    ? 1f
+                    : Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / faintDuration));
+
+                if (cameraShake != null)
+                {
+                    cameraShake.SetExternalOffset(
+                        Vector3.Lerp(Vector3.zero, dropPosOffset, dt),
+                        Quaternion.Slerp(Quaternion.identity, dropRotOffset, dt)
+                    );
+                }
+                else if (pivot != null)
+                {
+                    pivot.localPosition = basePivotPos + dropPosOffset * dt;
+                    pivot.localRotation = basePivotRot * Quaternion.Slerp(Quaternion.identity, dropRotOffset, dt);
+                }
+            }
+
+            yield return null;
+        }
+
+        if (fadeCanvasGroup != null)
+        {
             fadeCanvasGroup.alpha = 1f;
             fadeCanvasGroup.blocksRaycasts = false;
         }
-        else
+
+        // Screen is completely black: stop shake and reset CameraPivot cleanly before ending screen.
+        if (cameraShake != null)
         {
-            yield return new WaitForSecondsRealtime(mirrorFadeDuration);
+            cameraShake.StopShake();
+        }
+        else if (pivot != null)
+        {
+            pivot.localPosition = basePivotPos;
+            pivot.localRotation = basePivotRot;
         }
 
         EndingManager endingManager = EndingManager.Instance;

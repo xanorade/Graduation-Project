@@ -13,6 +13,19 @@ MonoBehaviour:
   m_Name: ED_Ending_Escape
   m_EditorClassIdentifier: Assembly-CSharp::EndingData
   endingID: ending_escape
-  endingName: Escape the House
-  description: You refused to look back and managed to escape the house alive.
+  endingName: Mother's Love
+  description: 'She only chased me because I broke the rules. I shouldn''t have been
+    wandering in the dark.
+
+
+    The dolls don''t understand anything. Mommy works
+    so hard for my medicine. Even when the pills make my head spin and my skin burn,
+    I know she only wants what''s best for me.
+
+
+    Nobody loves me the way Mommy
+    does.'
   endingImage: {fileID: 0}
+  endingMusic: {fileID: 8300000, guid: 24e6b825cc4f8ff4d9976eec3489b953, type: 3}
+  musicVolume: 0.75
+  loopMusic: 1

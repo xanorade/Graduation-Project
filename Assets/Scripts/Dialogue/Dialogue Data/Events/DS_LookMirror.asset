@@ -14,22 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   dialogueType: 0
   lines:
-  - speakerName: 
-    dialogueText: That... isn't my reflection.
+  - speakerName: Vivi
+    dialogueText: "No... no, wait\u2014who is that?!"
     revealMode: 1
-    charactersPerSecond: 35
+    charactersPerSecond: 38
     wordsPerSecond: 8
-    duration: 2.5
-    pauseAfter: 0.3
+    duration: 2.4
+    pauseAfter: 0.25
     voiceClip: {fileID: 0}
-  - speakerName: 
-    dialogueText: My head is spinning... I can't breathe...
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: That's not me! That's NOT my face!
     revealMode: 1
-    charactersPerSecond: 35
+    charactersPerSecond: 38
     wordsPerSecond: 8
-    duration: 2.5
+    duration: 2.6
+    pauseAfter: 0.25
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: Why do I look like that?! Stop looking at me!
+    revealMode: 1
+    charactersPerSecond: 38
+    wordsPerSecond: 8
+    duration: 2.8
+    pauseAfter: 0.25
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: "I can't breathe... Mommy... MOMMY\u2014!"
+    revealMode: 1
+    charactersPerSecond: 38
+    wordsPerSecond: 8
+    duration: 2.6
     pauseAfter: 0
     voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
   freezePlayer: 1
   advanceWithInput: 0
   cancelWhenOutOfRange: 0

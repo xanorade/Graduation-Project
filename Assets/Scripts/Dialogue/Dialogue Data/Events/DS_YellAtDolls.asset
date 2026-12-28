@@ -14,22 +14,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   dialogueType: 0
   lines:
-  - speakerName: 
+  - speakerName: Vivi
     dialogueText: Shut up! Just shut up!
     revealMode: 1
     charactersPerSecond: 35
     wordsPerSecond: 8
-    duration: 2.2
-    pauseAfter: 0.3
+    duration: 2.4
+    pauseAfter: 0.35
     voiceClip: {fileID: 0}
-  - speakerName: 
-    dialogueText: Wait... the lights. I need to get out of here!
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: You're supposed to be my friends... why are you talking like the
+      kids at school?!
     revealMode: 1
     charactersPerSecond: 35
     wordsPerSecond: 8
-    duration: 2.4
+    duration: 3.8
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: I don't want to look! If I don't see it, I can pretend it's getting
+      better...
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 4
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: Mommy says the pills will fix me. She wouldn't lie to me.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.4
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: I'm not staying in here with you. I just want to get out of here...
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.4
     pauseAfter: 0
     voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
   freezePlayer: 1
   advanceWithInput: 0
   cancelWhenOutOfRange: 0

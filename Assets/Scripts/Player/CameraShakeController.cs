@@ -17,6 +17,8 @@ public class CameraShakeController : MonoBehaviour
 
     private Vector3 baseLocalPosition;
     private Quaternion baseLocalRotation;
+    private Vector3 externalPositionOffset = Vector3.zero;
+    private Quaternion externalRotationOffset = Quaternion.identity;
     private Coroutine shakeRoutine;
     private bool baseCaptured;
 
@@ -30,6 +32,27 @@ public class CameraShakeController : MonoBehaviour
         baseLocalPosition = transform.localPosition;
         baseLocalRotation = transform.localRotation;
         baseCaptured = true;
+    }
+
+    public void SetExternalOffset(Vector3 posOffset, Quaternion rotOffset)
+    {
+        if (!baseCaptured)
+            CaptureBaseTransform();
+
+        externalPositionOffset = posOffset;
+        externalRotationOffset = rotOffset;
+
+        if (shakeRoutine == null)
+        {
+            transform.localPosition = baseLocalPosition + externalPositionOffset;
+            transform.localRotation = baseLocalRotation * externalRotationOffset;
+        }
+    }
+
+    public void ClearExternalOffset()
+    {
+        externalPositionOffset = Vector3.zero;
+        externalRotationOffset = Quaternion.identity;
     }
 
     public void PlayShake()
@@ -48,6 +71,17 @@ public class CameraShakeController : MonoBehaviour
         shakeRoutine = StartCoroutine(ShakeRoutine(duration, posIntensity, rotIntensity, frequency));
     }
 
+    public void StartContinuousShake(float posIntensity, float rotIntensity, float frequency, float rampInDuration = 0.35f)
+    {
+        if (!baseCaptured)
+            CaptureBaseTransform();
+
+        if (shakeRoutine != null)
+            StopCoroutine(shakeRoutine);
+
+        shakeRoutine = StartCoroutine(ContinuousShakeRoutine(posIntensity, rotIntensity, frequency, rampInDuration));
+    }
+
     public void StopShake()
     {
         if (shakeRoutine != null)
@@ -56,11 +90,19 @@ public class CameraShakeController : MonoBehaviour
             shakeRoutine = null;
         }
 
+        ClearExternalOffset();
+
         if (baseCaptured)
         {
             transform.localPosition = baseLocalPosition;
             transform.localRotation = baseLocalRotation;
         }
+    }
+
+    private void ApplyComposedTransform(Vector3 shakePosOffset, float pitch, float roll)
+    {
+        transform.localPosition = baseLocalPosition + externalPositionOffset + shakePosOffset;
+        transform.localRotation = baseLocalRotation * externalRotationOffset * Quaternion.Euler(pitch, 0f, roll);
     }
 
     private IEnumerator ShakeRoutine(float duration, float posIntensity, float rotIntensity, float frequency)
@@ -92,15 +134,47 @@ public class CameraShakeController : MonoBehaviour
             float pitch = (Mathf.PerlinNoise(seedPitch, t) - 0.5f) * 2f * (rotIntensity * weight);
             float roll = (Mathf.PerlinNoise(seedRoll, t) - 0.5f) * 2f * (rotIntensity * weight);
 
-            transform.localPosition = baseLocalPosition + posOffset;
-            transform.localRotation = baseLocalRotation * Quaternion.Euler(pitch, 0f, roll);
+            ApplyComposedTransform(posOffset, pitch, roll);
 
             yield return null;
         }
 
-        transform.localPosition = baseLocalPosition;
-        transform.localRotation = baseLocalRotation;
+        transform.localPosition = baseLocalPosition + externalPositionOffset;
+        transform.localRotation = baseLocalRotation * externalRotationOffset;
         shakeRoutine = null;
+    }
+
+    private IEnumerator ContinuousShakeRoutine(float posIntensity, float rotIntensity, float frequency, float rampInDuration)
+    {
+        float seedX = Random.Range(0f, 100f);
+        float seedY = seedX + 19.3f;
+        float seedZ = seedX + 41.7f;
+        float seedPitch = seedX + 63.1f;
+        float seedRoll = seedX + 87.9f;
+
+        float elapsed = 0f;
+
+        while (true)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float weight = rampInDuration <= 0.001f
+                ? 1f
+                : Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / rampInDuration));
+
+            float t = elapsed * frequency;
+
+            float ox = (Mathf.PerlinNoise(seedX, t) - 0.5f) * 2f;
+            float oy = (Mathf.PerlinNoise(seedY, t) - 0.5f) * 2f;
+            float oz = (Mathf.PerlinNoise(seedZ, t) - 0.5f) * 2f;
+            Vector3 posOffset = new Vector3(ox, oy, oz) * (posIntensity * weight);
+
+            float pitch = (Mathf.PerlinNoise(seedPitch, t) - 0.5f) * 2f * (rotIntensity * weight);
+            float roll = (Mathf.PerlinNoise(seedRoll, t) - 0.5f) * 2f * (rotIntensity * weight);
+
+            ApplyComposedTransform(posOffset, pitch, roll);
+
+            yield return null;
+        }
     }
 
     private void OnDisable()

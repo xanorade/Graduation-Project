@@ -13,7 +13,12 @@ MonoBehaviour:
   m_Name: ED_Ending_Mirror
   m_EditorClassIdentifier: Assembly-CSharp::EndingData
   endingID: ending_mirror
-  endingName: The Reflection
-  description: You looked into the mirror and faced what was waiting on the other
-    side.
+  endingName: Not My Face
+  description: "That wasn't me. That wasn't me. That wasn't me.\n\nMy skin doesn't
+    look like that. My eyes don't stare like that. The mirror is wrong\u2014it has
+    to be wrong.\n\nIf I keep my eyes shut tight enough, she goes away. I just need
+    my medicine. I just need to never look again."
   endingImage: {fileID: 0}
+  endingMusic: {fileID: 8300000, guid: 3d1ef679a84e55a48803b6c7a2e320ab, type: 3}
+  musicVolume: 0.75
+  loopMusic: 1
