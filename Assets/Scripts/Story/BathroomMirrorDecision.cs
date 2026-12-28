@@ -19,7 +19,6 @@ public class BathroomMirrorDecision : MonoBehaviour
 
     [Header("Scene & Story References")]
     [SerializeField] private DoorInteractable bathroomDoor;
-    [SerializeField] private GameObject redLightsObject;
     [SerializeField] private EndingData mirrorEndingData;
     [SerializeField] private StoryStateSnapshot chaseStartSnapshot;
 
@@ -289,9 +288,6 @@ public class BathroomMirrorDecision : MonoBehaviour
 
     private void CompleteYellAtDolls()
     {
-        if (redLightsObject != null)
-            redLightsObject.SetActive(true);
-
         if (bathroomDoor != null)
             bathroomDoor.SetCanOpen(true);
 

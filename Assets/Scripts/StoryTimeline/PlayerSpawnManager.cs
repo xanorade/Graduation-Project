@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerSpawnManager : MonoBehaviour
 {
@@ -7,7 +6,7 @@ public class PlayerSpawnManager : MonoBehaviour
     [SerializeField] private Transform player;
 
     [Header("World State References (Optional)")]
-    [SerializeField] private GameObject redLightsObject;
+    [SerializeField] private HouseLightingController houseLighting;
     [SerializeField] private GameObject momObject;
     [SerializeField] private ToiletInteractable toiletInteractable;
     [SerializeField] private BathroomExitTrigger bathroomExitTrigger;
@@ -91,9 +90,11 @@ public class PlayerSpawnManager : MonoBehaviour
                 momObject = momChase.gameObject;
         }
 
-        if (redLightsObject == null)
+        if (houseLighting == null)
         {
-            redLightsObject = FindSceneObjectByName("redlights");
+            houseLighting = FindFirstObjectByType<HouseLightingController>(
+                FindObjectsInactive.Include
+            );
         }
 
         if (toiletInteractable == null)
@@ -139,8 +140,7 @@ public class PlayerSpawnManager : MonoBehaviour
 
     private void ApplyWorldState(StoryStateSnapshot snapshot)
     {
-        if (redLightsObject != null)
-            redLightsObject.SetActive(snapshot.redLightsActive);
+        houseLighting?.SetRedMode(snapshot.redLightsActive, withFlicker: false);
 
         if (momObject != null)
             momObject.SetActive(snapshot.momActive);
@@ -162,36 +162,5 @@ public class PlayerSpawnManager : MonoBehaviour
             if (bathroomExitTrigger != null)
                 bathroomExitTrigger.ForceSetTriggered();
         }
-    }
-
-    private GameObject FindSceneObjectByName(string targetName)
-    {
-        Scene activeScene = SceneManager.GetActiveScene();
-        if (!activeScene.isLoaded)
-            return null;
-
-        foreach (GameObject root in activeScene.GetRootGameObjects())
-        {
-            Transform found = FindTransformByName(root.transform, targetName);
-            if (found != null)
-                return found.gameObject;
-        }
-
-        return null;
-    }
-
-    private Transform FindTransformByName(Transform current, string targetName)
-    {
-        if (current.name == targetName)
-            return current;
-
-        for (int i = 0; i < current.childCount; i++)
-        {
-            Transform found = FindTransformByName(current.GetChild(i), targetName);
-            if (found != null)
-                return found;
-        }
-
-        return null;
     }
 }

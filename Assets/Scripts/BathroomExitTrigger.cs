@@ -20,6 +20,9 @@ public class BathroomExitTrigger : MonoBehaviour
     [Header("Checkpoint")]
     [SerializeField] private StoryStateSnapshot chaseStartSnapshot;
 
+    [Header("Lighting")]
+    [SerializeField] private HouseLightingController houseLighting;
+
     [Header("Debug")]
     [SerializeField] private bool hasTriggered;
 
@@ -111,6 +114,13 @@ public class BathroomExitTrigger : MonoBehaviour
         {
             StoryLaunchData.SetCheckpoint(chaseStartSnapshot);
         }
+
+        if (houseLighting == null)
+        {
+            houseLighting = FindFirstObjectByType<HouseLightingController>();
+        }
+
+        houseLighting?.SetRedMode(true, withFlicker: true);
 
         if (bossObject != null)
         {
