@@ -122353,7 +122353,7 @@ MonoBehaviour:
   playerSightPoint: {fileID: 1242205484}
   agent: {fileID: 2145366558}
   animator: {fileID: 1763983122}
-  animRefSpeed: 6
+  animRefSpeed: 1.5
   minAnimMultiplier: 0.35
   stopVelocityThreshold: 0.1
   doorCheckDistance: 1.6
