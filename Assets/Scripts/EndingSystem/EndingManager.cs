@@ -34,6 +34,8 @@ public class EndingManager : MonoBehaviour
     private bool canReturnToTitle;
     private bool isReturningToTitle;
 
+    public bool IsEndingActive => endingCompleted;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)

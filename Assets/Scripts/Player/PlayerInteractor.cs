@@ -28,6 +28,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private ToiletInteractable currentToilet;
     private BedInteractable currentBed;
+    private IInteractable currentInteractable;
     private bool interactionLocked;
     public bool IsInteractionLocked => interactionLocked;
 
@@ -167,6 +168,29 @@ public class PlayerInteractor : MonoBehaviour
                 currentInspectable.Interact(this);
             }
         }
+        else if (currentInteractable != null)
+        {
+            if (currentInteractable.CanInteract())
+            {
+                string prompt = currentInteractable.GetPromptText();
+                if (interactionPrompt != null && !string.IsNullOrEmpty(prompt))
+                {
+                    interactionPrompt.text = prompt;
+                    interactionPrompt.gameObject.SetActive(true);
+                }
+
+                if (Keyboard.current != null &&
+                    Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    currentInteractable.Interact();
+                }
+            }
+            else
+            {
+                if (interactionPrompt != null)
+                    interactionPrompt.gameObject.SetActive(false);
+            }
+        }
         else
         {
             if (interactionPrompt != null)
@@ -181,6 +205,7 @@ public class PlayerInteractor : MonoBehaviour
         currentInspectable = null;
         currentToilet = null;
         currentBed = null;
+        currentInteractable = null;
 
         if (playerCamera == null)
             return;
@@ -225,6 +250,16 @@ public class PlayerInteractor : MonoBehaviour
             {
                 currentInspectable =
                     hit.collider.GetComponentInParent<InspectableObject>();
+            }
+
+            if (currentHideSpot == null &&
+                currentToilet == null &&
+                currentBed == null &&
+                currentDoor == null &&
+                currentInspectable == null)
+            {
+                currentInteractable =
+                    hit.collider.GetComponentInParent<IInteractable>();
             }
         }
     }

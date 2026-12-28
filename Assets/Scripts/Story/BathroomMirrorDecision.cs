@@ -22,6 +22,18 @@ public class BathroomMirrorDecision : MonoBehaviour
     [SerializeField] private EndingData mirrorEndingData;
     [SerializeField] private StoryStateSnapshot chaseStartSnapshot;
 
+    [Header("Mirror Cinematic")]
+    [SerializeField] private CabinetDoorController cabinetDoor;
+    [SerializeField] private CameraShakeController cameraShake;
+    [SerializeField] private Transform mirrorLookTarget;
+    [SerializeField] private bool orientCameraToMirror = true;
+    [SerializeField] private float cameraOrientDuration = 0.8f;
+    [SerializeField] private float postCloseDelay = 0.35f;
+    [SerializeField] private float shakeDuration = 2.4f;
+    [SerializeField] private float shakePosIntensity = 0.022f;
+    [SerializeField] private float shakeRotIntensity = 1.6f;
+    [SerializeField] private float shakeFrequency = 18f;
+
     [Header("Player References (Optional)")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerInteractor playerInteractor;
@@ -95,6 +107,20 @@ public class BathroomMirrorDecision : MonoBehaviour
         if (playerHiding == null)
         {
             playerHiding = FindFirstObjectByType<PlayerHiding>(
+                FindObjectsInactive.Include
+            );
+        }
+
+        if (cabinetDoor == null)
+        {
+            cabinetDoor = FindFirstObjectByType<CabinetDoorController>(
+                FindObjectsInactive.Include
+            );
+        }
+
+        if (cameraShake == null)
+        {
+            cameraShake = FindFirstObjectByType<CameraShakeController>(
                 FindObjectsInactive.Include
             );
         }
@@ -181,7 +207,25 @@ public class BathroomMirrorDecision : MonoBehaviour
             SaveManager.Instance.SetChoice("look_mirror");
         }
 
+        LockPlayerControls();
+        StartCoroutine(LookMirrorCinematicSequence());
+    }
+
+    private IEnumerator LookMirrorCinematicSequence()
+    {
         ResolveReferences();
+
+        if (orientCameraToMirror && mirrorLookTarget != null)
+            StartCoroutine(OrientCameraToTarget(mirrorLookTarget, cameraOrientDuration));
+
+        if (cabinetDoor != null)
+            yield return StartCoroutine(cabinetDoor.CloseDoorRoutine());
+
+        if (postCloseDelay > 0f)
+            yield return new WaitForSecondsRealtime(postCloseDelay);
+
+        if (cameraShake != null)
+            cameraShake.PlayShake(shakeDuration, shakePosIntensity, shakeRotIntensity, shakeFrequency);
 
         bool dialogueStarted = false;
         if (dialogueManager != null && lookMirrorDialogue != null)
@@ -196,6 +240,55 @@ public class BathroomMirrorDecision : MonoBehaviour
         if (!dialogueStarted)
         {
             StartMirrorEndingFade();
+        }
+    }
+
+    private IEnumerator OrientCameraToTarget(Transform target, float duration)
+    {
+        if (playerController == null || target == null)
+            yield break;
+
+        Camera cam = playerController.GetComponentInChildren<Camera>(true);
+        Transform playerTr = playerController.transform;
+
+        Vector3 toTarget = target.position - (cam != null ? cam.transform.position : playerTr.position);
+        Vector3 flatDir = new Vector3(toTarget.x, 0f, toTarget.z);
+
+        Quaternion startPlayerRot = playerTr.rotation;
+        Quaternion targetPlayerRot = flatDir.sqrMagnitude > 0.0001f
+            ? Quaternion.LookRotation(flatDir.normalized, Vector3.up)
+            : startPlayerRot;
+
+        Quaternion startCamRot = cam != null ? cam.transform.localRotation : Quaternion.identity;
+        Quaternion targetCamRot = startCamRot;
+        if (cam != null && toTarget.sqrMagnitude > 0.0001f)
+        {
+            float flatDist = flatDir.magnitude;
+            float pitch = -Mathf.Atan2(toTarget.y, flatDist) * Mathf.Rad2Deg;
+            pitch = Mathf.Clamp(pitch, -65f, 65f);
+            targetCamRot = Quaternion.Euler(pitch, 0f, 0f);
+        }
+
+        float elapsed = 0f;
+        float safeDuration = Mathf.Max(0.01f, duration);
+
+        while (elapsed < safeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / safeDuration));
+
+            playerTr.rotation = Quaternion.Slerp(startPlayerRot, targetPlayerRot, t);
+            if (cam != null)
+                cam.transform.localRotation = Quaternion.Slerp(startCamRot, targetCamRot, t);
+
+            yield return null;
+        }
+
+        playerTr.rotation = targetPlayerRot;
+        if (cam != null)
+        {
+            cam.transform.localRotation = targetCamRot;
+            playerController.SyncLookAngleFromCamera();
         }
     }
 

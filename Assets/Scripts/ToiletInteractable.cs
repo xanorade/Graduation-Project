@@ -24,6 +24,7 @@ public class ToiletInteractable : MonoBehaviour
     [Header("Story References")]
     [SerializeField] private DoorInteractable bathroomDoor;
     [SerializeField] private BathroomMirrorDecision mirrorDecision;
+    [SerializeField] private BathroomSinkInteractable bathroomSink;
 
     [Header("Audio")]
     [SerializeField] private AudioSource flushAudioSource;
@@ -138,16 +139,16 @@ public class ToiletInteractable : MonoBehaviour
         blackoutCanvasGroup.blocksRaycasts = false;
         isUsing = false;
 
-        if (hasDolls && mirrorDecision != null)
+        if (hasDolls && bathroomSink == null && mirrorDecision != null)
         {
             mirrorDecision.BeginDecision();
             yield break;
         }
 
-        if (hasDolls && mirrorDecision == null)
+        if (hasDolls && bathroomSink == null && mirrorDecision == null)
         {
             Debug.LogError(
-                "ToiletInteractable: mirrorDecision atanmamış! Softlock önleniyor.",
+                "ToiletInteractable: bathroomSink ve mirrorDecision atanmamış! Softlock önleniyor.",
                 this
             );
 
@@ -159,6 +160,9 @@ public class ToiletInteractable : MonoBehaviour
         playerController.enabled = previousControllerState;
 
         playerInteractor.SetInteractionLocked(false);
+
+        if (bathroomSink != null)
+            bathroomSink.EnableWash();
 
         if (!hasDolls)
         {

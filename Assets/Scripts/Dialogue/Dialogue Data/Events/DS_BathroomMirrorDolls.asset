@@ -14,30 +14,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   dialogueType: 2
   lines:
-  - speakerName: Dolls
-    dialogueText: Why won't you look at the mirror?
-    revealMode: 1
-    charactersPerSecond: 35
-    wordsPerSecond: 8
-    duration: 2.8
-    pauseAfter: 0.4
-    voiceClip: {fileID: 0}
-  - speakerName: Dolls
-    dialogueText: She locked the door... she wants you to see yourself.
+  - speakerName: Doll 1
+    dialogueText: Clean hands... dry hands. Just like Mommy taught you.
     revealMode: 1
     charactersPerSecond: 35
     wordsPerSecond: 8
     duration: 3
-    pauseAfter: 0.4
+    pauseAfter: 0.35
     voiceClip: {fileID: 0}
-  - speakerName: Dolls
-    dialogueText: Go on. Just one little peek.
+    blipPitchMultiplier: 1.38
+  - speakerName: Doll 2
+    dialogueText: You left it open again, Vivi. You always leave the cabinet open.
     revealMode: 1
     charactersPerSecond: 35
     wordsPerSecond: 8
-    duration: 2.6
+    duration: 3.2
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.48
+  - speakerName: Doll 3
+    dialogueText: You know why you don't look, don't you? You know why the kids ran
+      away. You know why Daddy never came back.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 4.2
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.58
+  - speakerName: Doll 1
+    dialogueText: You take your pills every single night... so why aren't you getting
+      any better?
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.6
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.38
+  - speakerName: Doll 2
+    dialogueText: Mommy works so hard for those pills. She says you're still too
+      sick to go outside.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.6
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.48
+  - speakerName: Doll 3
+    dialogueText: Close the cabinet, Vivi. Look at what's really wrong with you.
+      Just once.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.4
     pauseAfter: 0
     voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.58
   freezePlayer: 1
   advanceWithInput: 0
   cancelWhenOutOfRange: 0
