@@ -18,22 +18,6 @@ public class StoryDialogueTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Karar noktası keşfedildi.
-        SaveManager.Instance.DiscoverNode("decision_dolls");
-
-        if (StoryInventory.Instance.HasItem("dolls"))
-        {
-            // Bebekleri alma rotası.
-            SaveManager.Instance.SetChoice("take_dolls");
-            SaveManager.Instance.DiscoverNode("route_dolls");
-        }
-        else
-        {
-            // Bebekleri bırakma rotası.
-            SaveManager.Instance.SetChoice("leave_dolls");
-            SaveManager.Instance.DiscoverNode("route_no_dolls");
-        }
-
         if (hasTriggered)
             return;
 
@@ -83,6 +67,18 @@ public class StoryDialogueTrigger : MonoBehaviour
         hasTriggered = true;
 
         SaveManager.Instance.SetFlag(flagID);
+        SaveManager.Instance.DiscoverNode("decision_dolls");
+
+        if (StoryInventory.Instance.HasItem("dolls"))
+        {
+            SaveManager.Instance.SetChoice("take_dolls");
+            SaveManager.Instance.DiscoverNode("route_dolls");
+        }
+        else
+        {
+            SaveManager.Instance.SetChoice("leave_dolls");
+            SaveManager.Instance.DiscoverNode("route_no_dolls");
+        }
 
         dialogueManager.PlayDialogue(
             selectedDialogue,

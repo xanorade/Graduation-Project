@@ -8,6 +8,17 @@ public class MomChase : MonoBehaviour
     [SerializeField] private Transform eyePoint;
     [SerializeField] private Transform playerSightPoint;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private Animator animator;
+
+    [Header("Animation Sync")]
+    [SerializeField] private float animRefSpeed = 6f;
+    [SerializeField] private float minAnimMultiplier = 0.35f;
+    [SerializeField] private float stopVelocityThreshold = 0.1f;
+
+    [Header("Door Interaction")]
+    [SerializeField] private float doorCheckDistance = 1.6f;
+    [SerializeField] private float doorCheckRadius = 0.9f;
+    [SerializeField] private float doorCheckInterval = 0.15f;
 
     [Header("Vision")]
     [SerializeField] private float visionDistance = 20f;
@@ -45,11 +56,15 @@ public class MomChase : MonoBehaviour
     public bool IsPlayerVisible => canSeePlayer;
     private float nextVisionCheckTime;
     private float nextWanderTargetTime;
+    private float nextDoorCheckTime;
 
     private void Awake()
     {
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>(true);
 
         wanderCountdown = timeBeforeWandering;
         isWandering = false;
@@ -72,13 +87,71 @@ public class MomChase : MonoBehaviour
 
 
 
+    private static readonly int SpeedMultiplierHash =
+        Animator.StringToHash("SpeedMultiplier");
+    private static readonly int CatchHash =
+        Animator.StringToHash("Catch");
+
+    private void UpdateAnimatorSpeed()
+    {
+        if (animator == null || agent == null)
+            return;
+
+        float velocity = agent.velocity.magnitude;
+
+        float multiplier = velocity < stopVelocityThreshold
+            ? 0f
+            : Mathf.Clamp(
+                velocity / Mathf.Max(0.01f, animRefSpeed),
+                minAnimMultiplier,
+                2f);
+
+        animator.SetFloat(SpeedMultiplierHash, multiplier);
+    }
+
+    public void OnCaught()
+    {
+        if (agent != null)
+        {
+            if (agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+                agent.isStopped = true;
+            }
+
+            agent.velocity = Vector3.zero;
+        }
+
+        if (player != null)
+        {
+            Vector3 lookTarget = player.position;
+            lookTarget.y = transform.position.y;
+
+            if ((lookTarget - transform.position).sqrMagnitude > 0.0001f)
+                transform.LookAt(lookTarget);
+        }
+
+        if (animator != null)
+            animator.SetTrigger(CatchHash);
+
+        enabled = false;
+    }
+
     private void Update()
     {
+        UpdateAnimatorSpeed();
+
         if (player == null || agent == null)
             return;
 
         if (!agent.isOnNavMesh)
             return;
+
+        if (Time.time >= nextDoorCheckTime)
+        {
+            nextDoorCheckTime = Time.time + doorCheckInterval;
+            TryOpenNearbyDoors();
+        }
 
         bool playerIsHiding =
             playerHiding != null && playerHiding.IsHiding;
@@ -237,6 +310,29 @@ public class MomChase : MonoBehaviour
     {
         agent.speed = speed;
         currentSpeed = agent.speed;
+    }
+
+    private void TryOpenNearbyDoors()
+    {
+        Vector3 checkCenter =
+            transform.position +
+            transform.forward * (doorCheckDistance * 0.6f) +
+            Vector3.up * 1.0f;
+
+        Collider[] hits = Physics.OverlapSphere(checkCenter, doorCheckRadius);
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider hit = hits[i];
+            if (hit == null)
+                continue;
+
+            DoorInteractable door = hit.GetComponentInParent<DoorInteractable>();
+            if (door != null && door.CanOpen && !door.IsOpen && !door.IsAnimating)
+            {
+                door.OpenByAI();
+            }
+        }
     }
 
     private bool TryChooseRandomDestination()

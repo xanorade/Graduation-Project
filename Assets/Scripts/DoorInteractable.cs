@@ -41,6 +41,10 @@ public class DoorInteractable : MonoBehaviour
     private bool isOpen;
     private bool isAnimating;
 
+    public bool CanOpen => canOpen;
+    public bool IsOpen => isOpen;
+    public bool IsAnimating => isAnimating;
+
     private bool hasShownOpenMessage = false;
     private bool hasTriggeredFirstOpenEvent = false;
 
@@ -135,6 +139,36 @@ public class DoorInteractable : MonoBehaviour
             : closedAngle;
 
         StartCoroutine(RotateDoor(targetAngle));
+    }
+
+    public void OpenByAI()
+    {
+        if (!canOpen || isOpen || isAnimating)
+            return;
+
+        isOpen = true;
+        PlayDoorSound(true);
+        StartCoroutine(RotateDoor(openAngle));
+    }
+
+    public void ForceCloseAndLock()
+    {
+        StopAllCoroutines();
+
+        if (doorPivot != null)
+        {
+            doorPivot.localRotation =
+                baseLocalRotation * Quaternion.Euler(0f, closedAngle, 0f);
+        }
+
+        isOpen = false;
+        isAnimating = false;
+        canOpen = false;
+    }
+
+    public void SetCanOpen(bool value)
+    {
+        canOpen = value;
     }
 
     private void PlayDoorSound(bool opening)

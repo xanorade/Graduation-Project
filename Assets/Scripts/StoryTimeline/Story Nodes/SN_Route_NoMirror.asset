@@ -20,4 +20,4 @@ MonoBehaviour:
   nextNodes:
   - {fileID: 11400000, guid: 6e825ea8cbf486543bf664b6dcd9933a, type: 2}
   timelinePosition: {x: 300, y: 0}
-  replaySnapshot: {fileID: 0}
+  replaySnapshot: {fileID: 11400000, guid: 77ac2cb30abb9194a8f9711bc0985acc, type: 2}

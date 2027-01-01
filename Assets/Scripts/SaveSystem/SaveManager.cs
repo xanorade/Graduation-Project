@@ -4,7 +4,35 @@ using UnityEngine;
 
 public class SaveManager : MonoBehaviour
 {
-    public static SaveManager Instance { get; private set; }
+    private static SaveManager instance;
+    private static bool isQuitting;
+
+    private bool isInitialized;
+
+    public static SaveManager Instance
+    {
+        get
+        {
+            if (instance != null)
+                return instance;
+
+            if (isQuitting || !Application.isPlaying)
+                return null;
+
+            instance = FindFirstObjectByType<SaveManager>(
+                FindObjectsInactive.Include
+            );
+
+            if (instance == null)
+            {
+                GameObject saveManagerObject = new GameObject("SaveManager");
+                instance = saveManagerObject.AddComponent<SaveManager>();
+            }
+
+            instance.Initialize();
+            return instance;
+        }
+    }
 
     private PlayerProfileData profileData;
     private CurrentRunData currentRunData;
@@ -15,15 +43,38 @@ public class SaveManager : MonoBehaviour
     public PlayerProfileData ProfileData => profileData;
     public CurrentRunData CurrentRunData => currentRunData;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        instance = null;
+        isQuitting = false;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void EnsureInstanceOnSceneLoad()
+    {
+        if (Application.isPlaying && !isQuitting)
+            _ = Instance;
+    }
+
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        instance = this;
+        Initialize();
+    }
+
+    private void Initialize()
+    {
+        if (isInitialized)
+            return;
+
+        isInitialized = true;
         DontDestroyOnLoad(gameObject);
 
         profilePath = Path.Combine(
@@ -39,6 +90,17 @@ public class SaveManager : MonoBehaviour
 
         LoadProfile();
         LoadCurrentRun();
+    }
+
+    private void OnApplicationQuit()
+    {
+        isQuitting = true;
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
     }
 
     // -------------------------
@@ -184,10 +246,13 @@ public class SaveManager : MonoBehaviour
         if (!IsChapterUnlocked(chapterID))
         {
             Debug.LogWarning("Chapter is locked: " + chapterID);
+            return false;
+        }
 
-            // Snapshot üzerinden başlatılan keşfedilmiş rotalara izin ver.
-            if (snapshot == null || !HasDiscoveredNode(snapshot.startNodeID))
-                return false;
+        if (snapshot != null && !HasDiscoveredNode(snapshot.startNodeID))
+        {
+            Debug.LogWarning("Snapshot start node is not discovered: " + snapshot.startNodeID);
+            return false;
         }
 
         // Yeni aktif oynanış oluştur.
@@ -227,6 +292,51 @@ public class SaveManager : MonoBehaviour
         Debug.Log("Chapter replay started: " + chapterID);
 
         return true;
+    }
+
+    public void RestoreCheckpoint(StoryStateSnapshot snapshot)
+    {
+        if (snapshot == null)
+        {
+            Debug.LogError("RestoreCheckpoint: StoryStateSnapshot is null!");
+            return;
+        }
+
+        currentRunData = new CurrentRunData
+        {
+            isRunActive = true,
+            isRunCompleted = false,
+            currentChapterID = snapshot.chapterID,
+            currentNodeID = snapshot.startNodeID,
+            choices = new List<string>(),
+            discoveredFlags = new List<string>()
+        };
+
+        if (snapshot.startingFlags != null)
+        {
+            foreach (string flag in snapshot.startingFlags)
+            {
+                if (!string.IsNullOrEmpty(flag) &&
+                    !currentRunData.discoveredFlags.Contains(flag))
+                {
+                    currentRunData.discoveredFlags.Add(flag);
+                }
+            }
+        }
+
+        if (snapshot.startingChoices != null)
+        {
+            foreach (string choice in snapshot.startingChoices)
+            {
+                if (!string.IsNullOrEmpty(choice) &&
+                    !currentRunData.choices.Contains(choice))
+                {
+                    currentRunData.choices.Add(choice);
+                }
+            }
+        }
+
+        SaveCurrentRun();
     }
 
     public void SetCurrentNode(string nodeID)

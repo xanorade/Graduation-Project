@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ef0f82a93aa3ef42a8d4f855fa0376c, type: 3}
+  m_Name: ED_Ending_QuietSleep
+  m_EditorClassIdentifier: Assembly-CSharp::EndingData
+  endingID: ending_quiet_sleep
+  endingName: Good Girl
+  description: 'I didn''t touch the dolls. I didn''t make a single sound.
+
+
+    Mommy
+    says good girls stay in bed and never ask questions. If I stay quiet, stay out
+    of the sun, and take every pill without crying...
+
+
+    maybe tomorrow, Daddy
+    will finally come home.'
+  endingImage: {fileID: 0}
+  endingMusic: {fileID: 8300000, guid: 7d413e2efc30bc446988d65235467544, type: 3}
+  musicVolume: 0.75
+  loopMusic: 1

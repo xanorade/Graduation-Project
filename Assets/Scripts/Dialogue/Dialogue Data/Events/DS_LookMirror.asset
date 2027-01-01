@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac47604e0c605234481ffad835f9c468, type: 3}
+  m_Name: DS_LookMirror
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  dialogueType: 0
+  lines:
+  - speakerName: Vivi
+    dialogueText: "No... no, wait\u2014who is that?!"
+    revealMode: 1
+    charactersPerSecond: 38
+    wordsPerSecond: 8
+    duration: 2.4
+    pauseAfter: 0.25
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: That's not me! That's NOT my face!
+    revealMode: 1
+    charactersPerSecond: 38
+    wordsPerSecond: 8
+    duration: 2.6
+    pauseAfter: 0.25
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: Why do I look like that?! Stop looking at me!
+    revealMode: 1
+    charactersPerSecond: 38
+    wordsPerSecond: 8
+    duration: 2.8
+    pauseAfter: 0.25
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: "I can't breathe... Mommy... MOMMY\u2014!"
+    revealMode: 1
+    charactersPerSecond: 38
+    wordsPerSecond: 8
+    duration: 2.6
+    pauseAfter: 0
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  freezePlayer: 1
+  advanceWithInput: 0
+  cancelWhenOutOfRange: 0
+  cancelDistance: 2.5
+  priority: 10

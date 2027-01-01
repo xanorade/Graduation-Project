@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SN_Ending_Escape
   m_EditorClassIdentifier: Assembly-CSharp::StoryNodeData
   nodeID: ending_escape
-  nodeTitle: Escape
+  nodeTitle: Mother's Love
   description: 
   nodeType: 3
   isSecret: 0

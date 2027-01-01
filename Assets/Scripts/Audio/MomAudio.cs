@@ -38,19 +38,31 @@ public class MomAudio : MonoBehaviour
         SetupAudioSource(chaseSource);
     }
 
+    private void OnEnable()
+    {
+        EnsureSourcesPlaying();
+    }
+
     private void Start()
     {
-        if (walkingSource != null &&
-            walkingSource.clip != null)
-        {
-            walkingSource.Play();
-        }
+        EnsureSourcesPlaying();
+    }
 
-        if (chaseSource != null &&
-            chaseSource.clip != null)
-        {
-            chaseSource.Play();
-        }
+    private void EnsureSourcesPlaying()
+    {
+        StartLoopingSource(walkingSource);
+        StartLoopingSource(chaseSource);
+    }
+
+    private void StartLoopingSource(AudioSource source)
+    {
+        if (source == null || source.clip == null)
+            return;
+
+        source.loop = true;
+
+        if (!source.isPlaying)
+            source.Play();
     }
 
     private void Update()
@@ -59,7 +71,9 @@ public class MomAudio : MonoBehaviour
             return;
 
         bool isMoving =
+            momChase.enabled &&
             agent.isOnNavMesh &&
+            !agent.isStopped &&
             agent.velocity.sqrMagnitude >
             movementThreshold * movementThreshold;
 

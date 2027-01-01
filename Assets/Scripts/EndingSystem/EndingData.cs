@@ -16,6 +16,11 @@ public class EndingData : ScriptableObject
     [Header("Gallery")]
     [SerializeField] private Sprite endingImage;
 
+    [Header("Ending Music")]
+    public AudioClip endingMusic;
+    [Range(0f, 1f)] public float musicVolume = 0.75f;
+    public bool loopMusic = true;
+
     public string EndingID => endingID;
     public string EndingName => endingName;
     public string Description => description;

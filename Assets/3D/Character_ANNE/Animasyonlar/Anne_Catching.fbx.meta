@@ -1,0 +1,1470 @@
+fileFormatVersion: 2
+guid: 48e021ce41a9aa64cbe5af10d38856cb
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Take 001
+      takeName: Take 001
+      internalID: 1827226128182048838
+      firstFrame: 0
+      lastFrame: 200
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: fastwalkingA:e:mixamorig:Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftUpLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightUpLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:Spine1
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftForeArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightForeArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftToeBase
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightToeBase
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandThumb1
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandThumb2
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandThumb3
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandIndex3
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandMiddle1
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandMiddle2
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandMiddle3
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandRing1
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandRing2
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandRing3
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandPinky1
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandPinky2
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:LeftHandPinky3
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandThumb1
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandThumb2
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandThumb3
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandIndex3
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandMiddle1
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandMiddle2
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandMiddle3
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandRing1
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandRing2
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandRing3
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandPinky1
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandPinky2
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:RightHandPinky3
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: fastwalkingA:e:mixamorig:Spine2
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: aa(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Base6
+      parentName: aa(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:EyeballR
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:EyewhiteR
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:EyewhiteL
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:EyeballL1
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:KasL
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:KasR
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 2.3092638e-16}
+      rotation: {x: 1, y: -0, z: 0, w: -6.123234e-17}
+      scale: {x: -1, y: -1, z: -1}
+    - name: fastwalkingA:e:TerlikR
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:TerlikL
+      parentName: fastwalkingA:e:Base6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:sac2
+      parentName: aa(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface25
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface21
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface20
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface19
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface18
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface17
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface8
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface12
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface11
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface16
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface22
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface23
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:polySurface24
+      parentName: fastwalkingA:e:sac2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Reference
+      parentName: aa(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_HipsEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.000004811287, y: 1.08898, z: -0.00086999993}
+      rotation: {x: 3.061617e-17, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftAnkleEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.13007745, y: 0.11121, z: -0.03098}
+      rotation: {x: 3.443426e-16, y: -7.632783e-17, z: -3.469447e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightAnkleEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.1300773, y: 0.111260004, z: -0.030969998}
+      rotation: {x: -4.5016074e-16, y: -1.3183898e-16, z: 2.2551405e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftWristEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightWristEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -1.2325952e-32, y: 6.123234e-17, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftKneeEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.1496545, y: 0.4988604, z: 0.016467975}
+      rotation: {x: 0.5102182, y: -0.009856712, z: 0.011163889, w: 0.8599161}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightKneeEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.1347149, y: 0.54713356, z: 0.23696995}
+      rotation: {x: -0.19215591, y: -0.03765217, z: 0.0063673025, w: 0.98062116}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftElbowEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.20656604, y: 1.3278787, z: 0.1160222}
+      rotation: {x: -0.13400936, y: 0.27744898, z: 0.6041502, w: 0.73489195}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightElbowEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.25268546, y: 1.3765332, z: -0.13908952}
+      rotation: {x: 0.11998408, y: 0.12812257, z: -0.58494246, w: 0.7918527}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_ChestOriginEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.00030999997, y: 1.25708, z: -0.00983}
+      rotation: {x: -7.632783e-17, y: -6.162976e-33, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_ChestEndEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.00030999997, y: 1.67196, z: -0.04888}
+      rotation: {x: -5.551115e-17, y: -1.1057215e-16, z: -1.01034785e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftFootEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 3.469142e-32, y: -0, z: -1.2246469e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightFootEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 3.469142e-32, y: -0, z: -1.2246469e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftShoulderEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.17621, y: 1.63697, z: -0.04838}
+      rotation: {x: -1.2621775e-29, y: 3.7926473e-23, z: 1.0587912e-22, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightShoulderEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.1910697, y: 1.5592946, z: 0.03126897}
+      rotation: {x: 0.22684711, y: 0.2729166, z: -0.5529482, w: 0.75386024}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_HeadEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.00030999997, y: 1.7807299, z: -0.02581}
+      rotation: {x: -0.00002617994, y: -1.6030589e-21, z: 1.6030589e-21, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHipEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.12996663, y: 1.0191201, z: -0.00026097178}
+      rotation: {x: -0.01121229, y: -0.030438887, z: -0.012496619, w: 0.9993956}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHipEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.12997627, y: 1.0096078, z: -0.0023997228}
+      rotation: {x: -0.23314175, y: 0.011462313, z: -0.004182963, w: 0.9723662}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandThumbEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.17044963, y: 1.0136669, z: 0.40292007}
+      rotation: {x: -0.13453214, y: 0.27690572, z: 0.6043733, w: 0.73481786}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandIndexEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.25256908, y: 0.935538, z: 0.41709563}
+      rotation: {x: -0.13453333, y: 0.27690718, z: 0.60437465, w: 0.73481596}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandMiddleEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.26555762, y: 0.9143723, z: 0.40552324}
+      rotation: {x: -0.13453366, y: 0.2769068, z: 0.6043739, w: 0.7348167}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandRingEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.26715562, y: 0.9132879, z: 0.37658316}
+      rotation: {x: -0.13453268, y: 0.27690718, z: 0.6043764, w: 0.7348147}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandPinkyEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0.26545343, y: 0.9282891, z: 0.34500387}
+      rotation: {x: -0.13453326, y: 0.27690688, z: 0.6043753, w: 0.73481554}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandThumbEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.30826628, y: 0.95839185, z: -0.21505515}
+      rotation: {x: 0.11964189, y: 0.12852423, z: -0.5848523, w: 0.791906}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandIndexEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.38899088, y: 0.9225568, z: -0.28887868}
+      rotation: {x: 0.11963944, y: 0.12852384, z: -0.584857, w: 0.7919031}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandMiddleEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.3965805, y: 0.92091113, z: -0.31377715}
+      rotation: {x: 0.11963988, y: 0.12852342, z: -0.58485466, w: 0.7919047}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandRingEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.38789454, y: 0.9435366, z: -0.33210862}
+      rotation: {x: 0.11963971, y: 0.1285236, z: -0.5848555, w: 0.7919041}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandPinkyEffector
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: 0.37668467, y: 0.9735808, z: -0.33796486}
+      rotation: {x: 0.11963989, y: 0.12852345, z: -0.58485395, w: 0.7919052}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Hips
+      parentName: fastwalkingA:e:Character1_Ctrl_Reference
+      position: {x: -0, y: 1.14, z: 0}
+      rotation: {x: 3.061617e-17, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftUpLeg
+      parentName: fastwalkingA:e:Character1_Ctrl_Hips
+      position: {x: -0.12989064, y: -0.060231335, z: 0.0032375525}
+      rotation: {x: 1.14311204e-14, y: -2.2605615e-17, z: -3.3219955e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftLeg
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftUpLeg
+      position: {x: -0.006089059, y: -0.52085876, z: 0.002767118}
+      rotation: {x: 4.2731186e-15, y: 5.637851e-17, z: -2.4091207e-31, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftFoot
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftLeg
+      position: {x: 0.0060110483, y: -0.4567472, z: -0.036912996}
+      rotation: {x: 3.443426e-16, y: -7.632783e-17, z: -3.469447e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftToeBase
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftFoot
+      position: {x: -0.01897448, y: -0.11114008, z: 0.19296633}
+      rotation: {x: -5.0220875e-14, y: -0.00000071671997, z: 0.00000007007043, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightUpLeg
+      parentName: fastwalkingA:e:Character1_Ctrl_Hips
+      position: {x: 0.13010955, y: -0.059796233, z: -0.0048339237}
+      rotation: {x: -4.1564843e-15, y: -4.8680678e-17, z: 8.6736174e-19, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightLeg
+      parentName: fastwalkingA:e:Character1_Ctrl_RightUpLeg
+      position: {x: 0.0061000166, y: -0.5207227, z: 0.0037429414}
+      rotation: {x: -2.1156664e-15, y: 2.7863996e-17, z: 8.6736174e-19, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightFoot
+      parentName: fastwalkingA:e:Character1_Ctrl_RightLeg
+      position: {x: -0.0060221395, y: -0.45726517, z: -0.029802019}
+      rotation: {x: -4.5016074e-16, y: -1.3183898e-16, z: 2.2551405e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightToeBase
+      parentName: fastwalkingA:e:Character1_Ctrl_RightFoot
+      position: {x: 0.01897447, y: -0.1111401, z: 0.19318621}
+      rotation: {x: -2.4185488e-14, y: -0.000000491296, z: 0.000000049227936, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Spine
+      parentName: fastwalkingA:e:Character1_Ctrl_Hips
+      position: {x: -0.00019643655, y: 0.10808223, z: -0.009754937}
+      rotation: {x: -7.632783e-17, y: -6.162976e-33, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Spine1
+      parentName: fastwalkingA:e:Character1_Ctrl_Spine
+      position: {x: -0, y: 0.1260953, z: -0.011389658}
+      rotation: {x: -9.7145256e-17, y: 3.3945444e-17, z: -2.0379497e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Spine2
+      parentName: fastwalkingA:e:Character1_Ctrl_Spine1
+      position: {x: 1.8626456e-11, y: 0.14410907, z: -0.013016752}
+      rotation: {x: 0.000000014736622, y: 3.5133676e-17, z: -3.0590065e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftShoulder
+      parentName: fastwalkingA:e:Character1_Ctrl_Spine2
+      position: {x: -0.059093554, y: 0.14467594, z: -0.0144784795}
+      rotation: {x: 5.421011e-20, y: 2.1684043e-19, z: 1.3359404e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftArm
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftShoulder
+      position: {x: -0.11680877, y: -0.034983832, z: 0.0003307391}
+      rotation: {x: 0.000049576367, y: -0.000086132444, z: 0.5989537, w: 0.80078363}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftForeArm
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftArm
+      position: {x: -0.25729558, y: -0.00000030517586, z: 0.000000038146982}
+      rotation: {x: -0.000008739572, y: 0.000113447386, z: -0.000113445414, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHand
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftForeArm
+      position: {x: -0.28349623, y: -0.00000015258793, z: -0.000000014305118}
+      rotation: {x: -8.951616e-33, y: -0.000008726646, z: 2.4720577e-21, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandThumb1
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHand
+      position: {x: -0.04500573, y: -0.018880468, z: 0.024119271}
+      rotation: {x: 0.000000014471419, y: 0.00000023742996, z: -0.00000044404726, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandThumb2
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandThumb1
+      position: {x: -0.033735283, y: -0.019477086, z: 0.019477112}
+      rotation: {x: 0.0000010447094, y: -0.0000017930272, z: -0.00000069301416, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandThumb3
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandThumb2
+      position: {x: -0.02943917, y: -0.01699677, z: 0.016996821}
+      rotation: {x: -0.00000015019316, y: -0.000000045482004, z: -6.80333e-15, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandThumb4
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandThumb3
+      position: {x: -0.023212818, y: -0.013401951, z: 0.013401894}
+      rotation: {x: 0.0000004169489, y: -0.00000014366722, z: -0.000000913425, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandIndex1
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHand
+      position: {x: -0.12666231, y: -0.005981294, z: 0.023821013}
+      rotation: {x: 0.000000014471419, y: 0.00000023742996, z: -0.00000044404726, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandIndex2
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandIndex1
+      position: {x: -0.031102913, y: -2.842171e-16, z: 0.00000044345865}
+      rotation: {x: 0.00000025672884, y: 0.00000019933987, z: 0.0000014404585, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandIndex3
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandIndex2
+      position: {x: -0.028526846, y: 0, z: -0.0000004673005}
+      rotation: {x: 0.000000011372795, y: 0.00000008508007, z: -0.000000101466355, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandIndex4
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandIndex3
+      position: {x: -0.026283575, y: 0, z: -0.000000023841862}
+      rotation: {x: -1.8533463e-13, y: -0.00000016381297, z: -0.0000011317533, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle1
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHand
+      position: {x: -0.1263351, y: 0.00000030517586, z: -0.00000048160564}
+      rotation: {x: 0.000000014471419, y: 0.00000023742996, z: -0.00000044404726, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle2
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle1
+      position: {x: -0.035205316, y: -2.842171e-16, z: -0.00000043869028}
+      rotation: {x: 0.000000023182608, y: 0.000000067951085, z: 0.000001379324, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle3
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle2
+      position: {x: -0.032699667, y: -2.842171e-16, z: 0.00000011920932}
+      rotation: {x: 0.000000077448995, y: 0.000000020310932, z: -0.0000012002797, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle4
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandMiddle3
+      position: {x: -0.030475013, y: 0, z: 0.00000026702887}
+      rotation: {x: -0.000000022872587, y: -7.744595e-15, z: 0.00000034390632, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandRing1
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHand
+      position: {x: -0.12303805, y: -0.002678681, z: -0.024422735}
+      rotation: {x: 0.000000014471419, y: 0.00000023742996, z: -0.00000044404726, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandRing2
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandRing1
+      position: {x: -0.03134812, y: 0, z: 0.0000003147126}
+      rotation: {x: 0.000000030300633, y: 0.000000020489596, z: 0.0000040903524, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandRing3
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandRing2
+      position: {x: -0.028669212, y: 0.00000015258793, z: -0.0000003671647}
+      rotation: {x: 0.000000046030603, y: -0.000000026059936, z: -0.0000005095978, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandRing4
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandRing3
+      position: {x: -0.026244285, y: 0, z: 0.000000047683727}
+      rotation: {x: -0.00000007608632, y: 0.0000003677132, z: 0.00000020823424, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandPinky1
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHand
+      position: {x: -0.11307353, y: -0.005144502, z: -0.041613176}
+      rotation: {x: 0.000000014471419, y: 0.00000023742996, z: -0.00000044404726, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandPinky2
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandPinky1
+      position: {x: -0.025735023, y: 0, z: -0.0000003623963}
+      rotation: {x: -0.000000046527763, y: -0.000000054868238, z: 0.0000018878713, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandPinky3
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandPinky2
+      position: {x: -0.021272587, y: 2.842171e-16, z: -0.000000038146982}
+      rotation: {x: -0.000000057079852, y: 0.00000009017627, z: 0.00000015680843, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_LeftHandPinky4
+      parentName: fastwalkingA:e:Character1_Ctrl_LeftHandPinky3
+      position: {x: -0.018827824, y: -2.842171e-16, z: 0.0000004196168}
+      rotation: {x: 0.0000000577837, y: -0.000000011832791, z: -0.000000046623114, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightShoulder
+      parentName: fastwalkingA:e:Character1_Ctrl_Spine2
+      position: {x: 0.059093554, y: 0.14467594, z: -0.014809214}
+      rotation: {x: 2.1684043e-19, y: 2.1684043e-19, z: -6.8041945e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightArm
+      parentName: fastwalkingA:e:Character1_Ctrl_RightShoulder
+      position: {x: 0.11680863, y: -0.034984443, z: -0.00033061035}
+      rotation: {x: 0.000050675422, y: 0.00008613226, z: -0.5989537, w: 0.80078363}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightForeArm
+      parentName: fastwalkingA:e:Character1_Ctrl_RightArm
+      position: {x: 0.25733253, y: -0.0000012207034, z: 0.00000051021584}
+      rotation: {x: -0.000008740333, y: -0.00011344735, z: 0.00011344539, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHand
+      parentName: fastwalkingA:e:Character1_Ctrl_RightForeArm
+      position: {x: 0.28327954, y: -0.0000013732913, z: 0.0000006675721}
+      rotation: {x: -1.0687059e-21, y: 0.000008726646, z: -1.4033518e-21, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandThumb1
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHand
+      position: {x: 0.044983834, y: -0.01907456, z: 0.023465397}
+      rotation: {x: 0.00000009960962, y: -0.000000058041955, z: 0.00000075543664, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandThumb2
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandThumb1
+      position: {x: 0.033588722, y: -0.019392705, z: 0.019392157}
+      rotation: {x: 0.0000005355559, y: 0.0000020247185, z: 0.0000024852163, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandThumb3
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandThumb2
+      position: {x: 0.029873816, y: -0.017247776, z: 0.017247502}
+      rotation: {x: 0.00000005462479, y: 4.5258302e-14, z: 0.00000083119807, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandThumb4
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandThumb3
+      position: {x: 0.024553837, y: -0.0141761815, z: 0.014175677}
+      rotation: {x: -0.000000019673754, y: -0.0000000128950814, z: -0.00000035201856, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandIndex1
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHand
+      position: {x: 0.1274116, y: -0.0058168042, z: 0.022320684}
+      rotation: {x: 0.000000027496247, y: -0.00000002781893, z: 0.00000060821367, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandIndex2
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandIndex1
+      position: {x: 0.030972373, y: -0.00000015258793, z: 0.00000039100658}
+      rotation: {x: -0.00000009198459, y: 2.9460337e-13, z: -0.0000032027472, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandIndex3
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandIndex2
+      position: {x: 0.028427511, y: 2.842171e-16, z: 0.00000044584283}
+      rotation: {x: 3.2986022e-13, y: 0.00000006851018, z: 0.000000949259, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandIndex4
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandIndex3
+      position: {x: 0.02647248, y: -0.00000015258793, z: 0.00000032424933}
+      rotation: {x: -0.0000001693994, y: 0.000000030885346, z: -0.00000043019065, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandMiddle1
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHand
+      position: {x: 0.12819034, y: -0.00000091552755, z: 0.00000044822704}
+      rotation: {x: 0.000000027496247, y: -0.00000002781893, z: 0.00000060821367, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandMiddle2
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandMiddle1
+      position: {x: 0.034932487, y: -0.00000015258793, z: 0.00000053405773}
+      rotation: {x: -0.000000070035256, y: 4.08911e-14, z: -0.0000005853137, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandMiddle3
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandMiddle2
+      position: {x: 0.03254052, y: -0.00000015258793, z: -0.00000030040746}
+      rotation: {x: 0.00000007410856, y: 0.000000055824877, z: 0.0000012521886, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandMiddle4
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandMiddle3
+      position: {x: 0.029793708, y: -0.00000015258793, z: 0.00000006675722}
+      rotation: {x: 0.000000038196408, y: -0.00000009685134, z: -0.00000039641796, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandRing1
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHand
+      position: {x: 0.12379382, y: -0.002532044, z: -0.025441673}
+      rotation: {x: 0.000000027496247, y: -0.00000002781893, z: 0.00000060821367, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandRing2
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandRing1
+      position: {x: 0.03034432, y: -0.00000015258793, z: 0.00000028610236}
+      rotation: {x: -0.000000027398718, y: 0.000000075563115, z: -0.0000010046662, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandRing3
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandRing2
+      position: {x: 0.02879853, y: -0.00000015258793, z: -0.000000085830706}
+      rotation: {x: -0.000000030290387, y: -1.8785798e-14, z: 0.0000006189529, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandRing4
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandRing3
+      position: {x: 0.026098333, y: -0.00000015258793, z: -0.000000057220472}
+      rotation: {x: 0.000000015878111, y: -3.747295e-17, z: -1.405274e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandPinky1
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHand
+      position: {x: 0.11170871, y: -0.0048594675, z: -0.041859593}
+      rotation: {x: 0.000000027496247, y: -0.00000002781893, z: 0.00000060821367, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandPinky2
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandPinky1
+      position: {x: 0.026320426, y: 0, z: -0.00000026702887}
+      rotation: {x: -0.000000117424804, y: 0.000000043515776, z: 0.000001003443, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandPinky3
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandPinky2
+      position: {x: 0.022175068, y: -0.00000015258793, z: 0.00000054359447}
+      rotation: {x: -0.00000003809479, y: 0.00000006901298, z: 0.000000493385, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_RightHandPinky4
+      parentName: fastwalkingA:e:Character1_Ctrl_RightHandPinky3
+      position: {x: 0.020765843, y: -0.00000015258793, z: -0.00000006675722}
+      rotation: {x: 0.00000013337583, y: -0.000000021246846, z: 0.0000004604858, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Neck
+      parentName: fastwalkingA:e:Character1_Ctrl_Spine2
+      position: {x: -0, y: 0.16212253, z: -0.014643846}
+      rotation: {x: -0.00000019023005, y: 0.00000008093051, z: -0.0000002303818, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Character1_Ctrl_Head
+      parentName: fastwalkingA:e:Character1_Ctrl_Neck
+      position: {x: 1.8626456e-11, y: 0.091332875, z: 0.023070907}
+      rotation: {x: -0.000000064871315, y: -3.9722223e-24, z: 3.9722223e-24, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Elbise
+      parentName: aa(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:Yaka4
+      parentName: fastwalkingA:e:Elbise
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:dugme
+      parentName: fastwalkingA:e:Elbise
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:Hips
+      parentName: aa(Clone)
+      position: {x: -0.000104646606, y: 1.1829562, z: -0.00007181425}
+      rotation: {x: 0.000035297915, y: -0.00003062635, z: 0.00091150386, w: 0.9999996}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:Spine
+      parentName: fastwalkingA:e:mixamorig:Hips
+      position: {x: 5.6339055e-11, y: 0.10808162, z: -0.009762587}
+      rotation: {x: -0.045060672, y: 0.00007163616, z: -0.00090920035, w: 0.99898386}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:Spine1
+      parentName: fastwalkingA:e:mixamorig:Spine
+      position: {x: 3.8147567e-12, y: 0.12660861, z: 0.000000008766037}
+      rotation: {x: 0.000000048428774, y: -0, z: 7.503331e-12, w: 1}
+      scale: {x: 1, y: 1, z: 0.9999997}
+    - name: fastwalkingA:e:mixamorig:Spine2
+      parentName: fastwalkingA:e:mixamorig:Spine1
+      position: {x: 6.290002e-11, y: 0.14469571, z: 0.0000000057164065}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1.0000005}
+    - name: fastwalkingA:e:mixamorig:Neck
+      parentName: fastwalkingA:e:mixamorig:Spine2
+      position: {x: 4.7479402e-11, y: 0.16278234, z: 0.00000007639785}
+      rotation: {x: 0.04502111, y: 6.938143e-12, z: -1.2334261e-10, w: 0.99898607}
+      scale: {x: 1, y: 1.0000013, z: 0.99999905}
+    - name: fastwalkingA:e:mixamorig:Head
+      parentName: fastwalkingA:e:mixamorig:Neck
+      position: {x: 0.000000045854176, y: 0.091332726, z: 0.0230705}
+      rotation: {x: -0.000000692904, y: -1.5939788e-11, z: -3.0463375e-11, w: 1}
+      scale: {x: 1, y: 0.99999994, z: 1.0000017}
+    - name: fastwalkingA:e:mixamorig:HeadTop_End
+      parentName: fastwalkingA:e:mixamorig:Head
+      position: {x: -0, y: 0.21932465, z: 0.055401914}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 0.99999946}
+    - name: fastwalkingA:e:mixamorig:LeftShoulder
+      parentName: fastwalkingA:e:mixamorig:Spine2
+      position: {x: -0.059093535, y: 0.14539178, z: -0.0014048028}
+      rotation: {x: 0.5601721, y: -0.42759323, z: 0.57375944, w: 0.41733852}
+      scale: {x: 1.0000025, y: 1.000001, z: 1.0000005}
+    - name: fastwalkingA:e:mixamorig:LeftArm
+      parentName: fastwalkingA:e:mixamorig:LeftShoulder
+      position: {x: 0.00000001700386, y: 0.121935405, z: -0.0000000148026675}
+      rotation: {x: -0.14438601, y: 0.008211941, z: -0.013346347, w: 0.98939735}
+      scale: {x: 1.0000021, y: 1.0000021, z: 1.0000025}
+    - name: fastwalkingA:e:mixamorig:LeftForeArm
+      parentName: fastwalkingA:e:mixamorig:LeftArm
+      position: {x: 0.000010316659, y: 0.25729534, z: -0.00001129582}
+      rotation: {x: -0.00012218952, y: 0.002156349, z: -0.00014659623, w: 0.99999774}
+      scale: {x: 1.0000013, y: 1.0000027, z: 1.0000005}
+    - name: fastwalkingA:e:mixamorig:LeftHand
+      parentName: fastwalkingA:e:mixamorig:LeftForeArm
+      position: {x: -0.0000006093802, y: 0.28349617, z: -0.00000008197572}
+      rotation: {x: 0.009875418, y: -0.050019078, z: 0.043777645, w: 0.9977395}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.000001}
+    - name: fastwalkingA:e:mixamorig:LeftHandPinky1
+      parentName: fastwalkingA:e:mixamorig:LeftHand
+      position: {x: -0.031757534, y: 0.11632716, z: 0.001786174}
+      rotation: {x: 0.009829339, y: 0.0055495137, z: 0.03208707, w: 0.9994213}
+      scale: {x: 0.99999976, y: 0.99999976, z: 0.99999976}
+    - name: fastwalkingA:e:mixamorig:LeftHandPinky2
+      parentName: fastwalkingA:e:mixamorig:LeftHandPinky1
+      position: {x: 0.00002663168, y: 0.025735028, z: 0.000000026224358}
+      rotation: {x: 0.041079722, y: 0.000008543487, z: -0.000031629806, w: 0.99915594}
+      scale: {x: 1, y: 1, z: 1.0000002}
+    - name: fastwalkingA:e:mixamorig:LeftHandPinky3
+      parentName: fastwalkingA:e:mixamorig:LeftHandPinky2
+      position: {x: 0.000014958538, y: 0.021272548, z: 0.000000011682506}
+      rotation: {x: 0.02129931, y: -0.0000002098995, z: -0.00000020827373, w: 0.9997732}
+      scale: {x: 1.0000001, y: 1.0000005, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandPinky4
+      parentName: fastwalkingA:e:mixamorig:LeftHandPinky3
+      position: {x: -0.000041583018, y: 0.018827792, z: 0.000000015261884}
+      rotation: {x: -0.12105508, y: -0.012939053, z: -0.1787948, w: 0.97632515}
+      scale: {x: 1.0000015, y: 1.0000036, z: 1.0000012}
+    - name: fastwalkingA:e:mixamorig:LeftHandThumb1
+      parentName: fastwalkingA:e:mixamorig:LeftHand
+      position: {x: 0.027666539, y: 0.04322803, z: 0.018155508}
+      rotation: {x: 0.07139306, y: 0.010447365, z: -0.37682852, w: 0.9234686}
+      scale: {x: 1.0000001, y: 1.000003, z: 0.9999996}
+    - name: fastwalkingA:e:mixamorig:LeftHandThumb2
+      parentName: fastwalkingA:e:mixamorig:LeftHandThumb1
+      position: {x: 0.0008890001, y: 0.043543007, z: 0.000000012655546}
+      rotation: {x: 0.01628688, y: 0.00000014528632, z: 0.00000033155084, w: 0.99986744}
+      scale: {x: 1, y: 0.9999998, z: 0.9999998}
+    - name: fastwalkingA:e:mixamorig:LeftHandThumb3
+      parentName: fastwalkingA:e:mixamorig:LeftHandThumb2
+      position: {x: 0.0017140632, y: 0.03796722, z: 0.000000012674492}
+      rotation: {x: 0.0001847687, y: -0.0000022835338, z: -0.025707563, w: 0.9996695}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandThumb4
+      parentName: fastwalkingA:e:mixamorig:LeftHandThumb3
+      position: {x: -0.0026030943, y: 0.029854357, z: 0.000000005474781}
+      rotation: {x: -0.016584551, y: -0.00036450074, z: -0.053666033, w: 0.9984212}
+      scale: {x: 1.0000031, y: 1.0000064, z: 1.0000045}
+    - name: fastwalkingA:e:mixamorig:LeftHandIndex1
+      parentName: fastwalkingA:e:mixamorig:LeftHand
+      position: {x: 0.034589056, y: 0.12425498, z: 0.0032902118}
+      rotation: {x: -0.012031341, y: 0.00057285273, z: -0.04239014, w: 0.9990285}
+      scale: {x: 1.0000002, y: 1.0000012, z: 1.0000002}
+    - name: fastwalkingA:e:mixamorig:LeftHandIndex2
+      parentName: fastwalkingA:e:mixamorig:LeftHandIndex1
+      position: {x: 0.00005246098, y: 0.031102853, z: 0.000000034116063}
+      rotation: {x: 0.039483424, y: 0.00001552858, z: -0.0006919897, w: 0.99922}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000004}
+    - name: fastwalkingA:e:mixamorig:LeftHandIndex3
+      parentName: fastwalkingA:e:mixamorig:LeftHandIndex2
+      position: {x: -0.000027446702, y: 0.028526904, z: 0.00000003547971}
+      rotation: {x: 0.0043564285, y: -0.00000015404466, z: 0.00000022515547, w: 0.9999906}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandIndex4
+      parentName: fastwalkingA:e:mixamorig:LeftHandIndex3
+      position: {x: -0.000025007059, y: 0.026283516, z: 0.000000024634756}
+      rotation: {x: -0.108100295, y: 0.0007580646, z: 0.008309723, w: 0.994105}
+      scale: {x: 1.0000006, y: 1.0000007, z: 1.0000004}
+    - name: fastwalkingA:e:mixamorig:LeftHandMiddle1
+      parentName: fastwalkingA:e:mixamorig:LeftHand
+      position: {x: 0.010908531, y: 0.12582636, z: -0.0030432828}
+      rotation: {x: -0.012127582, y: -0.0015978478, z: -0.042007152, w: 0.99904245}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: fastwalkingA:e:mixamorig:LeftHandMiddle2
+      parentName: fastwalkingA:e:mixamorig:LeftHandMiddle1
+      position: {x: 0.000083579995, y: 0.03520526, z: 0.00000002972618}
+      rotation: {x: 0.03844551, y: 0.000037575126, z: -0.0011283557, w: 0.9992601}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:LeftHandMiddle3
+      parentName: fastwalkingA:e:mixamorig:LeftHandMiddle2
+      position: {x: -0.00003985495, y: 0.032699592, z: -0.000000016420138}
+      rotation: {x: 0.01860485, y: -0.00000009774986, z: 0.00000006567273, w: 0.9998269}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandMiddle4
+      parentName: fastwalkingA:e:mixamorig:LeftHandMiddle3
+      position: {x: -0.00004371359, y: 0.030474989, z: -0.000000011507871}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandRing1
+      parentName: fastwalkingA:e:mixamorig:LeftHand
+      position: {x: -0.013740115, y: 0.12471068, z: -0.0006573025}
+      rotation: {x: -0.012146274, y: -0.0020235365, z: -0.042269837, w: 0.9990304}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.99999994}
+    - name: fastwalkingA:e:mixamorig:LeftHandRing2
+      parentName: fastwalkingA:e:mixamorig:LeftHandRing1
+      position: {x: 0.000058322537, y: 0.031348065, z: 0.000000021684572}
+      rotation: {x: 0.03965825, y: 0.000013238047, z: -0.00076345087, w: 0.99921304}
+      scale: {x: 1, y: 1.0000002, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandRing3
+      parentName: fastwalkingA:e:mixamorig:LeftHandRing2
+      position: {x: -0.000034369077, y: 0.028669184, z: -0.000000111743006}
+      rotation: {x: 0.0012702048, y: 0.00000019219247, z: -0.000000015719227, w: 0.9999992}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftHandRing4
+      parentName: fastwalkingA:e:mixamorig:LeftHandRing3
+      position: {x: -0.000023951223, y: 0.026244342, z: 0.000000016407046}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:RightShoulder
+      parentName: fastwalkingA:e:mixamorig:Spine2
+      position: {x: 0.059093535, y: 0.14542153, z: -0.0017341961}
+      rotation: {x: -0.55845255, y: -0.42891556, z: 0.5752231, w: -0.41626978}
+      scale: {x: 1.0000033, y: 1.0000026, z: 1.0000037}
+    - name: fastwalkingA:e:mixamorig:RightArm
+      parentName: fastwalkingA:e:mixamorig:RightShoulder
+      position: {x: -0.000000016888022, y: 0.12193544, z: 0.000000048908614}
+      rotation: {x: 0.14408384, y: 0.008953124, z: -0.016295882, w: -0.9893908}
+      scale: {x: 1.0000002, y: 1.0000006, z: 1.0000008}
+    - name: fastwalkingA:e:mixamorig:RightForeArm
+      parentName: fastwalkingA:e:mixamorig:RightArm
+      position: {x: -0.000010325807, y: 0.25733232, z: -0.0000116583005}
+      rotation: {x: -0.0001221597, y: -0.002105946, z: 0.00014685186, w: 0.9999978}
+      scale: {x: 1.000002, y: 1.0000029, z: 1.0000012}
+    - name: fastwalkingA:e:mixamorig:RightHand
+      parentName: fastwalkingA:e:mixamorig:RightForeArm
+      position: {x: 0.0000005210646, y: 0.28327936, z: -0.00000010982397}
+      rotation: {x: 0.009605235, y: 0.05244524, z: -0.04636985, w: 0.9975004}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000002}
+    - name: fastwalkingA:e:mixamorig:RightHandPinky1
+      parentName: fastwalkingA:e:mixamorig:RightHand
+      position: {x: 0.03151306, y: 0.115147166, z: 0.0016462898}
+      rotation: {x: 0.009176258, y: -0.0054800683, z: -0.02898639, w: 0.9995227}
+      scale: {x: 1.0000005, y: 1.0000005, z: 1.0000002}
+    - name: fastwalkingA:e:mixamorig:RightHandPinky2
+      parentName: fastwalkingA:e:mixamorig:RightHandPinky1
+      position: {x: 0.0000023399152, y: 0.02632045, z: -0.000000111614085}
+      rotation: {x: 0.04014826, y: 0.000011072493, z: 0.00011919188, w: 0.9991938}
+      scale: {x: 0.99999994, y: 1.0000001, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandPinky3
+      parentName: fastwalkingA:e:mixamorig:RightHandPinky2
+      position: {x: 0.000014523029, y: 0.022175075, z: 0.00000006562241}
+      rotation: {x: -0.040217955, y: 0.0000020553332, z: -0.00029925746, w: 0.99919087}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandPinky4
+      parentName: fastwalkingA:e:mixamorig:RightHandPinky3
+      position: {x: -0.000016870747, y: 0.0207658, z: 0.000000072133815}
+      rotation: {x: -0.050953433, y: 0.00027406684, z: 0.1804235, w: 0.98226833}
+      scale: {x: 1.0000002, y: 1.0000004, z: 0.99999994}
+    - name: fastwalkingA:e:mixamorig:RightHandThumb1
+      parentName: fastwalkingA:e:mixamorig:RightHand
+      position: {x: -0.027283588, y: 0.04312059, z: 0.018281875}
+      rotation: {x: -0.06989815, y: 0.009779956, z: -0.38901106, w: -0.9185255}
+      scale: {x: 0.9999998, y: 1.0000007, z: 1.0000008}
+    - name: fastwalkingA:e:mixamorig:RightHandThumb2
+      parentName: fastwalkingA:e:mixamorig:RightHandThumb1
+      position: {x: 0.000009356067, y: 0.043362796, z: 0.000000049234693}
+      rotation: {x: 0.0022619367, y: 0.0000001899898, z: -0.00000025704503, w: 0.9999975}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000004}
+    - name: fastwalkingA:e:mixamorig:RightHandThumb3
+      parentName: fastwalkingA:e:mixamorig:RightHandThumb2
+      position: {x: -0.0011937708, y: 0.038548473, z: -0.000000046965745}
+      rotation: {x: 0.0263683, y: 0.0000060117477, z: 0.0022220204, w: 0.9996498}
+      scale: {x: 1, y: 1.0000006, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandThumb4
+      parentName: fastwalkingA:e:mixamorig:RightHandThumb3
+      position: {x: 0.0011844552, y: 0.03167649, z: -0.000000042019664}
+      rotation: {x: -0.030458115, y: 0.00062204374, z: 0.018562006, w: 0.99936354}
+      scale: {x: 1.0000017, y: 1.000004, z: 1.0000014}
+    - name: fastwalkingA:e:mixamorig:RightHandIndex1
+      parentName: fastwalkingA:e:mixamorig:RightHand
+      position: {x: -0.033821207, y: 0.12495063, z: 0.003033734}
+      rotation: {x: -0.012004792, y: -0.0005014054, z: 0.04581388, w: 0.9988777}
+      scale: {x: 0.99999994, y: 1.0000007, z: 0.9999997}
+    - name: fastwalkingA:e:mixamorig:RightHandIndex2
+      parentName: fastwalkingA:e:mixamorig:RightHandIndex1
+      position: {x: 0.00000066328744, y: 0.030972406, z: 0.000000045067463}
+      rotation: {x: 0.040059935, y: 0.0000038486314, z: 0.000046204652, w: 0.9991973}
+      scale: {x: 1.0000002, y: 1.0000005, z: 1.0000004}
+    - name: fastwalkingA:e:mixamorig:RightHandIndex3
+      parentName: fastwalkingA:e:mixamorig:RightHandIndex2
+      position: {x: 0.0000066090834, y: 0.028427472, z: -0.00000008701554}
+      rotation: {x: 0.00061526144, y: 0.00000010137134, z: -0.00000045931486, w: 0.9999999}
+      scale: {x: 1.0000002, y: 1.0000006, z: 1.0000002}
+    - name: fastwalkingA:e:mixamorig:RightHandIndex4
+      parentName: fastwalkingA:e:mixamorig:RightHandIndex3
+      position: {x: -0.000007273623, y: 0.026472526, z: 0.00000007729082}
+      rotation: {x: -0.10092845, y: -0.00067729584, z: -0.009489967, w: 0.99484825}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandMiddle1
+      parentName: fastwalkingA:e:mixamorig:RightHand
+      position: {x: -0.011727142, y: 0.12761557, z: -0.003079668}
+      rotation: {x: -0.012133124, y: 0.002305541, z: 0.04559285, w: 0.9988837}
+      scale: {x: 1.0000004, y: 1.0000005, z: 1.0000004}
+    - name: fastwalkingA:e:mixamorig:RightHandMiddle2
+      parentName: fastwalkingA:e:mixamorig:RightHandMiddle1
+      position: {x: -0.000012423378, y: 0.034932494, z: -0.00000001200011}
+      rotation: {x: 0.038678866, y: 0.0000004500617, z: 0.0002241483, w: 0.99925166}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: fastwalkingA:e:mixamorig:RightHandMiddle3
+      parentName: fastwalkingA:e:mixamorig:RightHandMiddle2
+      position: {x: 0.000012397327, y: 0.032540515, z: -0.000000039077673}
+      rotation: {x: -0.041001365, y: -0.0000022277547, z: -0.000041601383, w: 0.9991591}
+      scale: {x: 0.99999994, y: 1.0000004, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandMiddle4
+      parentName: fastwalkingA:e:mixamorig:RightHandMiddle3
+      position: {x: 0.00000002421569, y: 0.029793654, z: 0.000000010389221}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:RightHandRing1
+      parentName: fastwalkingA:e:mixamorig:RightHand
+      position: {x: 0.014035286, y: 0.1256225, z: -0.00076405524}
+      rotation: {x: -0.012047415, y: 0.00043044979, z: 0.045671158, w: 0.99888384}
+      scale: {x: 1.0000002, y: 1.0000007, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandRing2
+      parentName: fastwalkingA:e:mixamorig:RightHandRing1
+      position: {x: -0.00000724425, y: 0.030344287, z: 0.000000022628782}
+      rotation: {x: 0.04089646, y: 0.0000013058014, z: 0.000078802994, w: 0.99916345}
+      scale: {x: 0.99999994, y: 0.9999997, z: 1.0000001}
+    - name: fastwalkingA:e:mixamorig:RightHandRing3
+      parentName: fastwalkingA:e:mixamorig:RightHandRing2
+      position: {x: 0.000011134793, y: 0.028798582, z: 0.000000032290213}
+      rotation: {x: -0.042913992, y: -0.00000029962786, z: -0.00000033155905, w: 0.99907875}
+      scale: {x: 1.0000002, y: 1.0000006, z: 1.0000005}
+    - name: fastwalkingA:e:mixamorig:RightHandRing4
+      parentName: fastwalkingA:e:mixamorig:RightHandRing3
+      position: {x: -0.0000039030247, y: 0.026098322, z: 0.000000015228753}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftUpLeg
+      parentName: fastwalkingA:e:mixamorig:Hips
+      position: {x: -0.1299999, y: -0.059994202, z: 0.003249752}
+      rotation: {x: -0.000059875078, y: 0.0022341334, z: 0.9999747, w: 0.006758396}
+      scale: {x: 1.0000012, y: 1.0000014, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftLeg
+      parentName: fastwalkingA:e:mixamorig:LeftUpLeg
+      position: {x: 0.0000012904059, y: 0.52090085, z: -0.00007788683}
+      rotation: {x: 0.009312044, y: 0.0003562072, z: 0.015554254, w: 0.9998356}
+      scale: {x: 1.000001, y: 1.0000006, z: 1}
+    - name: fastwalkingA:e:mixamorig:LeftFoot
+      parentName: fastwalkingA:e:mixamorig:LeftLeg
+      position: {x: -0.00000060370246, y: 0.45827585, z: -0.0000032713406}
+      rotation: {x: 0.49079892, y: 0.047960605, z: -0.0270709, w: 0.86953056}
+      scale: {x: 1.0000004, y: 1.0000005, z: 0.9999997}
+    - name: fastwalkingA:e:mixamorig:LeftToeBase
+      parentName: fastwalkingA:e:mixamorig:LeftFoot
+      position: {x: 0.000000010684638, y: 0.22349055, z: 0.0000000020964899}
+      rotation: {x: 0.25662282, y: -0.028595498, z: 0.0075961044, w: 0.9660587}
+      scale: {x: 1.0000006, y: 1.0000013, z: 0.99999934}
+    - name: fastwalkingA:e:mixamorig:LeftToe_End
+      parentName: fastwalkingA:e:mixamorig:LeftToeBase
+      position: {x: 9.776713e-11, y: 0.08710927, z: -4.7248273e-12}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: fastwalkingA:e:mixamorig:RightUpLeg
+      parentName: fastwalkingA:e:mixamorig:Hips
+      position: {x: 0.12999992, y: -0.06003365, z: -0.004837657}
+      rotation: {x: 0.000059955197, y: 0.003102501, z: 0.99998295, w: -0.0049483553}
+      scale: {x: 1.0000013, y: 1.0000012, z: 1}
+    - name: fastwalkingA:e:mixamorig:RightLeg
+      parentName: fastwalkingA:e:mixamorig:RightUpLeg
+      position: {x: 0.0000027237847, y: 0.5207708, z: 0.0004885574}
+      rotation: {x: 0.008884435, y: -0.00025714788, z: -0.015562972, w: 0.9998394}
+      scale: {x: 1.0000008, y: 1.0000012, z: 1.0000002}
+    - name: fastwalkingA:e:mixamorig:RightFoot
+      parentName: fastwalkingA:e:mixamorig:RightLeg
+      position: {x: 0.0000005665926, y: 0.4582749, z: -0.0000033167598}
+      rotation: {x: 0.49104264, y: -0.048039105, z: 0.027133195, w: 0.8693866}
+      scale: {x: 1.000001, y: 1.0000011, z: 0.9999997}
+    - name: fastwalkingA:e:mixamorig:RightToeBase
+      parentName: fastwalkingA:e:mixamorig:RightFoot
+      position: {x: -0.000000008803239, y: 0.2236803, z: -0.000000020492385}
+      rotation: {x: 0.2563933, y: 0.028893717, z: -0.007667977, w: 0.96611017}
+      scale: {x: 0.9999998, y: 1.0000005, z: 0.99999934}
+    - name: fastwalkingA:e:mixamorig:RightToe_End
+      parentName: fastwalkingA:e:mixamorig:RightToeBase
+      position: {x: 3.4432354e-10, y: 0.08755191, z: 8.792169e-12}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 0e6c14232659f8e4b8e478ca8ba64782, type: 3}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 2
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

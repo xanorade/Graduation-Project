@@ -1,0 +1,68 @@
+1) KOLTUKLAR MODELI 
+
+Koltuklar_DONE.fbx dosyasının içinde 2 farklı koltuk türü vardır. Birisi çift kişilik diğeri tek kişiliktir. Bu koltuklar TAMAMEN YENİ BİR MODELDİR. Sahnedeki ESKİ koltuklar SAHNEDEN KALDIRILMALIDIR. Eğer koltuk sayısı artırılması gerekirse önce koltukların materyalleri atanıp sonra klonlanmalıdır. 
+
+2) TEXTURE DOSYALARININ UNITY'DE ATANMASI
+
+Her materyal için 3 farklı texture map bulunmaktadır: 
+
+- AlbedoTransparency -> Base Map
+- MetallicSmoothness -> Metallic
+- Normal -> Normal Map
+
+Substance Painter'dan Unity URP preset'i kullanılarak export edilen texture dosyaları FBX materyallerine manuel olarak atanmalıdır. Mayada URP desteği olmadığı için yanlış aktarılıyor.
+
+A. Texture Import Settings
+
+Texture dosyalarının Import Settings ayarlarını kontrol edin:
+
+Base Color: sRGB (Color Texture) AÇIK olmalı.
+
+Normal: TEXTURE TYPE değeri NORMAL MAP olarak ayarlanmalı.
+
+MetallicSmoothness: sRGB KAPALI olmalı.
+
+B. Roughness – Smoothness Sorunu
+
+Substance Painter'daki Roughness ve Unity URP/Lit Shader'daki Smoothness birbirinin tersidir.
+
+1) KOLTUKLAR MODELLİ
+
+Koltuklar.FBX dosyasında 2 tane farklı koltuk vardır biri iki kişilik diğeri tek kişiliktir. Koltuklar TAMAMEN BAŞTAN YAPILMIŞTIR. ESKİ koltuklar SAHNEDEN KALDIRILMALIDIR. Önce koltukların materyali atıp sonra gerekirse koltuklar klonlanmalıdır.
+KÜÇÜK koltuğun pivotu hafif sağa kayık ama GRID SİSTEMDE X EKSENİNDE HİZALILARDIR. 
+
+2) UNITY'E EXPORT ETME 
+
+Unity Smoothness kullanırken Substance Painter Roughness verisini doğrudan Smoothness olarak yorumlamak materyalin yanlış görünmesine neden olabilir.
+
+Dönüşüm formülü:
+
+Smoothness = 1 - Roughness
+
+Uygulanacak işlem:
+
+export edilen MetallicSmoothness haritasını açın.
+
+Roughness bilgisinin bulunduğu kanalı kontrol edin.
+
+Roughness değerlerini tersine çevirerek Smoothness haritasını oluşturun.
+
+Oluşturulan Smoothness bilgisini Metallic haritasının Alpha kanalına yerleştirin.
+
+Bu haritayı Unity URP/Lit materyalinin Metallic Map alanına atayın.
+
+Smoothness değerinin Metallic Map'in Alpha kanalından okunduğunu kontrol edin.
+
+C. Shader Kontrolü
+
+FBX materyallerinde Shader olarak aşağıdaki seçenek kullanılmalıdır:
+
+Universal Render Pipeline / Lit
+
+Metallic Map ve Smoothness ayarlarının bu Shader ile uyumlu olduğundan emin olun.
+
+D. Son Kontrol
+
+Base Color doğru renklerde görünmeli. Klasöre görünmesi gereken renderlenmiş halinin fotoğrafını koydum. Ona göre kıyaslama yapın.
+
+Not: Substance Painter URP preset'i kullanılmış olsa bile Metallic ve Smoothness kanallarının Unity URP/Lit ile uyumluluğu ayrıca kontrol edilmelidir

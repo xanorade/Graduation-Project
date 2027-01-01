@@ -26,4 +26,4 @@ MonoBehaviour:
   advanceWithInput: 0
   cancelWhenOutOfRange: 0
   cancelDistance: 2.5
-  priority: 0
+  priority: 10

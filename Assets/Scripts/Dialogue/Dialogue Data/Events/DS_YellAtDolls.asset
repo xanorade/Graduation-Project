@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac47604e0c605234481ffad835f9c468, type: 3}
+  m_Name: DS_YellAtDolls
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  dialogueType: 0
+  lines:
+  - speakerName: Vivi
+    dialogueText: Shut up! Just shut up!
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 2.4
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: You're supposed to be my friends... why are you talking like the
+      kids at school?!
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.8
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: I don't want to look! If I don't see it, I can pretend it's getting
+      better...
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 4
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: Mommy says the pills will fix me. She wouldn't lie to me.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.4
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  - speakerName: Vivi
+    dialogueText: I'm not staying in here with you. I just want to get out of here...
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.4
+    pauseAfter: 0
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1
+  freezePlayer: 1
+  advanceWithInput: 0
+  cancelWhenOutOfRange: 0
+  cancelDistance: 2.5
+  priority: 10

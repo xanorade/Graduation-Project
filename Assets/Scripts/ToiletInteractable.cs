@@ -21,12 +21,29 @@ public class ToiletInteractable : MonoBehaviour
     [Header("Events")]
     [SerializeField] private UnityEvent onToiletUsed;
 
+    [Header("Story References")]
+    [SerializeField] private DoorInteractable bathroomDoor;
+    [SerializeField] private BathroomMirrorDecision mirrorDecision;
+    [SerializeField] private BathroomSinkInteractable bathroomSink;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource flushAudioSource;
+    [SerializeField] private AudioClip toiletFlushClip;
+    [SerializeField] private float flushVolume = 0.8f;
+    [SerializeField] private float flushDelayInBlackout = 2.5f;
+
     private bool isUsing;
     private bool hasBeenUsed;
     private bool previousControllerState;
 
     public bool CanInteract => !isUsing && !hasBeenUsed;
     public bool HasBeenUsed => hasBeenUsed;
+
+    public void ForceSetUsed()
+    {
+        hasBeenUsed = true;
+        isUsing = false;
+    }
 
     private void Awake()
     {
@@ -84,8 +101,33 @@ public class ToiletInteractable : MonoBehaviour
 
         yield return FadeScreen(0f, 1f);
 
-        // Toilet usage duration.
-        yield return new WaitForSecondsRealtime(blackoutDuration);
+        bool hasDolls = StoryInventory.Instance != null &&
+                        StoryInventory.Instance.HasItem("dolls");
+
+        if (hasDolls)
+        {
+            if (bathroomDoor != null)
+                bathroomDoor.ForceCloseAndLock();
+        }
+        else if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.DiscoverNode("decision_dolls");
+            SaveManager.Instance.DiscoverNode("route_no_dolls");
+            SaveManager.Instance.SetChoice("leave_dolls");
+            SaveManager.Instance.SetFlag("quiet_sleep_ready");
+        }
+
+        // Toilet usage duration (play flush sound inside blackout without altering total duration).
+        float clampedFlushDelay = Mathf.Clamp(flushDelayInBlackout, 0f, blackoutDuration);
+        if (clampedFlushDelay > 0f)
+            yield return new WaitForSecondsRealtime(clampedFlushDelay);
+
+        if (flushAudioSource != null && toiletFlushClip != null)
+            flushAudioSource.PlayOneShot(toiletFlushClip, flushVolume);
+
+        float remainingBlackout = Mathf.Max(0f, blackoutDuration - clampedFlushDelay);
+        if (remainingBlackout > 0f)
+            yield return new WaitForSecondsRealtime(remainingBlackout);
 
         hasBeenUsed = true;
 
@@ -95,22 +137,44 @@ public class ToiletInteractable : MonoBehaviour
         yield return FadeScreen(1f, 0f);
 
         blackoutCanvasGroup.blocksRaycasts = false;
+        isUsing = false;
+
+        if (hasDolls && bathroomSink == null && mirrorDecision != null)
+        {
+            mirrorDecision.BeginDecision();
+            yield break;
+        }
+
+        if (hasDolls && bathroomSink == null && mirrorDecision == null)
+        {
+            Debug.LogError(
+                "ToiletInteractable: bathroomSink ve mirrorDecision atanmamış! Softlock önleniyor.",
+                this
+            );
+
+            if (bathroomDoor != null)
+                bathroomDoor.SetCanOpen(true);
+        }
 
         // Restore player movement.
         playerController.enabled = previousControllerState;
 
         playerInteractor.SetInteractionLocked(false);
 
-        isUsing = false;
+        if (bathroomSink != null)
+            bathroomSink.EnableWash();
 
-        // Start dialogue through DialogueManager.
-        bool dialogueStarted = dialogueManager.PlayDialogue(
-            afterUseSequence
-        );
+        if (!hasDolls)
+        {
+            // Start dialogue through DialogueManager.
+            bool dialogueStarted = dialogueManager.PlayDialogue(
+                afterUseSequence
+            );
 
-        Debug.Log(
-            "After Toilet Dialogue Started: " + dialogueStarted
-        );
+            Debug.Log(
+                "After Toilet Dialogue Started: " + dialogueStarted
+            );
+        }
     }
 
     private IEnumerator FadeScreen(float startAlpha, float endAlpha)

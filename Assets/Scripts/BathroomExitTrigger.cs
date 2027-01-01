@@ -17,8 +17,19 @@ public class BathroomExitTrigger : MonoBehaviour
     [Header("Boss Settings")]
     [SerializeField] private float bossActivationDelay = 0.25f;
 
+    [Header("Checkpoint")]
+    [SerializeField] private StoryStateSnapshot chaseStartSnapshot;
+
+    [Header("Lighting")]
+    [SerializeField] private HouseLightingController houseLighting;
+
     [Header("Debug")]
     [SerializeField] private bool hasTriggered;
+
+    public void ForceSetTriggered()
+    {
+        hasTriggered = true;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -29,11 +40,17 @@ public class BathroomExitTrigger : MonoBehaviour
             !toiletInteractable.HasBeenUsed)
             return;
 
+        if (SaveManager.Instance == null ||
+            !SaveManager.Instance.HasFlag("chase_ready"))
+            return;
+
         PlayerController player =
             other.GetComponentInParent<PlayerController>();
 
         if (player == null)
             return;
+
+        hasTriggered = true;
 
         // Player references
         if (playerController == null)
@@ -46,37 +63,32 @@ public class BathroomExitTrigger : MonoBehaviour
             playerUI = player.GetComponent<PlayerUI>();
         }
 
-        // Validate references
-        if (dialogueManager == null)
-        {
-            Debug.LogError("DialogueManager atanmamis!", this);
-            return;
-        }
+        bool dialogueStarted = false;
 
-        if (bathroomExitSequence == null)
+        if (dialogueManager != null && bathroomExitSequence != null)
         {
-            Debug.LogError(
-                "BathroomExitSequence atanmamis!",
+            dialogueStarted = dialogueManager.PlayDialogue(
+                bathroomExitSequence,
+                null,
+                OnDialogueComplete
+            );
+
+            Debug.Log(
+                "Bathroom Exit Dialogue Started: " + dialogueStarted
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "BathroomExitTrigger: DialogueManager veya sequence eksik, fallback chase başlatılıyor.",
                 this
             );
-            return;
         }
 
-        // Start dialogue
-        bool dialogueStarted = dialogueManager.PlayDialogue(
-            bathroomExitSequence,
-            null,
-            OnDialogueComplete
-        );
-
-        Debug.Log(
-            "Bathroom Exit Dialogue Started: " + dialogueStarted
-        );
-
         if (!dialogueStarted)
-            return;
-
-        hasTriggered = true;
+        {
+            StartCoroutine(ActivateBossSequence());
+        }
     }
 
     private void OnDialogueComplete()
@@ -97,6 +109,18 @@ public class BathroomExitTrigger : MonoBehaviour
         {
             playerUI.ShowStaminaUI();
         }
+
+        if (chaseStartSnapshot != null)
+        {
+            StoryLaunchData.SetCheckpoint(chaseStartSnapshot);
+        }
+
+        if (houseLighting == null)
+        {
+            houseLighting = FindFirstObjectByType<HouseLightingController>();
+        }
+
+        houseLighting?.SetRedMode(true, withFlicker: true);
 
         if (bossObject != null)
         {

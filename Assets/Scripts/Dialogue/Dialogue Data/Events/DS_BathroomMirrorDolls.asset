@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac47604e0c605234481ffad835f9c468, type: 3}
+  m_Name: DS_BathroomMirrorDolls
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  dialogueType: 2
+  lines:
+  - speakerName: Doll 1
+    dialogueText: Clean hands... dry hands. Just like Mommy taught you.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.38
+  - speakerName: Doll 2
+    dialogueText: You left it open again, Vivi. You always leave the cabinet open.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.2
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.48
+  - speakerName: Doll 3
+    dialogueText: You know why you don't look, don't you? You know why the kids ran
+      away. You know why Daddy never came back.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 4.2
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.58
+  - speakerName: Doll 1
+    dialogueText: You take your pills every single night... so why aren't you getting
+      any better?
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.6
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.38
+  - speakerName: Doll 2
+    dialogueText: Mommy works so hard for those pills. She says you're still too
+      sick to go outside.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.6
+    pauseAfter: 0.35
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.48
+  - speakerName: Doll 3
+    dialogueText: Close the cabinet, Vivi. Look at what's really wrong with you.
+      Just once.
+    revealMode: 1
+    charactersPerSecond: 35
+    wordsPerSecond: 8
+    duration: 3.4
+    pauseAfter: 0
+    voiceClip: {fileID: 0}
+    blipPitchMultiplier: 1.58
+  freezePlayer: 1
+  advanceWithInput: 0
+  cancelWhenOutOfRange: 0
+  cancelDistance: 2.5
+  priority: 10

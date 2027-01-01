@@ -15,6 +15,12 @@ public class AudioManager : MonoBehaviour
     private const string PLAYER_VOLUME = "PlayerVolume";
     private const string UI_VOLUME = "UIVolume";
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -25,6 +31,12 @@ public class AudioManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     public void SetMasterVolume(float value)
